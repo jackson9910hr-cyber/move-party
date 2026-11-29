@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lL7guiYJnzuarZriieCWvECp6fVnl5JIy9BKFo32Fv4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ETRNMVJoDxBusGgQpnFOmdAhA9WLiQhlu9M1f32jvrk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>터보 서킷</title>
 <link rel="stylesheet" href="fonts.css">
@@ -763,7 +763,10 @@ const duo={on:false,o:null,P:[],pad:[0,0,0],padT:[0,0,0],cams:[0,1,2].map(()=>ne
   msg:[0,1,2].map(()=>({t:'',c:'#fff',T:0,big:0})),done:[0,0,0],boost:[0,0,0],stuck:[0,0,0],wrong:[0,0,0],endT:0,firstFin:-1,sent:false,stT:0,hud:null,hx:null};
 function duoParent(){try{return window.parent.__mpRace||null;}catch(e){return null;}}
 function padIn(i){const c=duo.P[i];if(c&&performance.now()-duo.padT[i]>2500)return aiInput(c);
-  const s=duo.pad[i]|0,brake=!!(s&4),w=duo.pw&&duo.pw[i];return{steer:w!=null?Math.max(-1,Math.min(1,w/100)):((s&2)?1:0)-((s&1)?1:0),gas:!brake,brake,drift:false,nitro:!!(s&16)};}
+  const s=duo.pad[i]|0,brake=!!(s&4),w=duo.pw&&duo.pw[i];
+  // body steering = gentle nudge on top of a road-following assist (kids' wiggles don't swerve the car)
+  let steer;if(w!=null){const a=c?aiInput(c).steer:0,u=w/100,n=Math.sign(u)*Math.pow(Math.abs(u),1.4);steer=Math.max(-1,Math.min(1,a*.8+n*.5));}else steer=((s&2)?1:0)-((s&1)?1:0);
+  return{steer,gas:!brake,brake,drift:false,nitro:!!(s&16)};}
 function duoAC(){try{const a=duoParent()&&duoParent().audio();return a&&a.state!=='closed'?a:null;}catch(e){return null;}}
 function duoStopAudio(){if(eng){try{eng.g.gain.value=0;eng.o1.stop();eng.o2.stop();eng.g.disconnect();}catch(e){}eng=null;}AC=null;}
 function duoCheck(o){if(!o||typeof o!=='object')return null;const I=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
