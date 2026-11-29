@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-23kUkSBYH9Prlh6p4/ObN+gmNjhQgaHHqfV18Ccg9Zk=' 'wasm-unsafe-eval'; connect-src 'self' https://storage.googleapis.com/mediapipe-models/pose_landmarker/ https://0.peerjs.com wss://0.peerjs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pA5gEfm3pchQDGF4cj5HBf1wGnvQuGW7bZkIqTk4kd8=' 'wasm-unsafe-eval'; connect-src 'self' https://storage.googleapis.com/mediapipe-models/pose_landmarker/ https://0.peerjs.com wss://0.peerjs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -163,7 +163,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 #rwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 #rwrap.two #rExit{left:auto;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));transform:none}
 #rExit{position:absolute;left:calc(8px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.45);color:#fff;font:800 20px var(--fb);cursor:pointer}
-.rcard{width:min(980px,100%)}.rhc{display:flex;gap:6px;justify-content:center;margin:6px 0}.rhc .btn{min-width:54px;padding:8px 10px}.rp .go,.rp .btn[data-hact=rd]{width:100%;margin-top:4px}
+.rcard{width:min(980px,100%)}.rhc{display:flex;gap:6px;justify-content:center;margin:6px 0}.rhc .btn{min-width:54px;padding:8px 14px!important;min-height:0!important;height:auto!important;background:#fff;border:3px solid var(--line);border-radius:14px;font-size:20px}.rp .go,.rp .btn[data-hact=rd]{width:100%;margin-top:4px;min-height:0!important;height:auto!important;padding:10px!important}
 .isum{font:900 clamp(17px,2.3vw,26px) var(--fh);color:#e8432f;margin:2px 0 10px;text-align:center;line-height:1.35}.hpcard{width:min(620px,100%);text-align:center}.hpwrap{display:flex;justify-content:center;margin:8px 0}#hpv{width:min(420px,70vw);max-height:44vh;aspect-ratio:4/3;border-radius:18px;background:#1d2633;object-fit:contain}#hpf{width:min(220px,36vh);height:auto;aspect-ratio:1;border-radius:50%;border:6px solid var(--blue,#1e88ff);box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .rps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
 .rp{border-radius:20px;padding:12px;border:4px solid var(--line);background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -213,6 +213,9 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 /* main device can be a phone in landscape (short, wide screen) */
 #toast{pointer-events:none;z-index:9}#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 @media (max-height:520px) and (orientation:landscape){
+ .rcard h2{font-size:20px;margin:0}.rcard .rk{font-size:11px}.rps{gap:8px;margin:6px 0}.rp{padding:6px;border-width:3px;gap:2px}.rp svg{max-width:120px}.rp b{font-size:14px}.rp .st{font-size:11px}.rpn{font-size:11px;padding:2px 8px}
+ .rhc{margin:2px 0;gap:4px}.rhc .btn{min-width:40px;padding:4px 8px;font-size:14px;min-height:0}.rp .go,.rp .btn[data-hact=rd]{padding:6px;font-size:15px;min-height:0}
+ #rhint{font-size:11px;margin:4px 0}.trks button{padding:6px 4px;font-size:13px}#rlob .row .btn,#rlob .row .go{padding:8px 12px;font-size:16px;min-height:0}
  .l1,.l2{font-size:min(15vw,23vh)!important}#title{gap:1.6vh}#title .tag{font-size:16px;margin:0}#title .hint{font-size:12px;margin:0}.pill{font-size:20px;padding:8px 34px}
  .card{width:min(1280px,100%);padding:12px 16px;border-radius:20px}
  .mgrid{grid-template-columns:minmax(0,.72fr) minmax(0,2fr);gap:14px}.three .opt{font-size:13px;white-space:nowrap}
@@ -367,7 +370,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 
 <script src="lib/peerjs.min.js"></script><script src="lib/qrcode.js"></script>
 <script type="module">
-const BUILD='1128.2131';let updT=0,updShown=false;
+const BUILD='1129.1852';let updT=0,updShown=false;
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const cv=$('#cv'),video=$('#vid');let g=cv.getContext('2d');const g0=g;try{Object.defineProperty(g0,'shadowBlur',{get(){return 0},set(){}})}catch(e){}
@@ -1424,7 +1427,7 @@ $('#rExit').onclick=()=>{SFX.select();closeRace();goMenu()};
 function renderRLob(){const html=RACE.k.map((pi,j)=>{const p=P[pi],x=RACE.sel[j],ok=raceOK(p),c=RCAR[x.ty];
   const hostC=pi===0?`<div class="rhc"><button class="db btn" type="button" data-hact="l">◀</button><button class="db btn" type="button" data-hact="c" style="background:${RCOL[x.co]}">색</button><button class="db btn" type="button" data-hact="r">▶</button></div><button class="db ${x.rd?'btn':'go'}" type="button" data-hact="rd">${x.rd?'다시 고르기':'READY!'}</button>`:'';
   return`<div class="rp${x.rd&&ok?' rd':''}"><span class="rpn" style="background:${PCOL[pi]}">${p.face&&S.faces?`<img src="${fu(p.face)}" alt="">`:''}${j+1}번 차 · ${PNAME[pi]}</span>${carSvg(x.ty,RCOL[x.co])}<b>${c.n}</b><div class="st">${!ok?'연결 끊김 — QR 코드로 다시 참여하세요':x.rd?'READY!':pi===0?'이 화면에서 골라요':'폰에서 고르는 중…'}</div>${hostC}</div>`}).join('');
- const el=$('#rps');if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}
+ const el=$('#rps');el.style.gridTemplateColumns=`repeat(${Math.max(1,RACE.k.length)},minmax(0,1fr))`;if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html;requestAnimationFrame(fitCards)}
  const th=RTRK.map((n,i)=>`<button type="button" data-trk="${i}" aria-pressed="${i===RACE.track}">${n}</button>`).join('');if($('#rtrk').dataset.h!==th){$('#rtrk').innerHTML=th;$('#rtrk').dataset.h=th}
  const all=RACE.k.every((pi,j)=>raceOK(P[pi])&&RACE.sel[j].rd),b=$('#bRGo');b.disabled=!all;const bt=all?`${Math.max(1,Math.ceil(3-RACE.goT))}초 뒤 출발… (누르면 바로 출발)`:'READY를 기다리는 중…';if(b.textContent!==bt)b.textContent=bt}
 $('#bHostPad').onclick=()=>{if(!phonesIn())return;S.hostPad=!S.hostPad;applyHost();renderLobby();bcast();store.set('set',S);SFX.select();syncMenu();toast(S.hostPad?'메인 기기도 플레이어로 참여해요':(S.cat==='pad'?'메인 기기는 TV 화면만 보여줘요':'메인 기기는 빠지고 폰 플레이어만 해요 · 메인 기기 카메라는 꺼요'),3500)};
