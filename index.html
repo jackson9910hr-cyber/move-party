@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8SnXIvoPrlOvef84eym0IAit+fIZER7aOiBFLIbBlOs=' 'wasm-unsafe-eval'; connect-src 'self' https://storage.googleapis.com/mediapipe-models/pose_landmarker/ https://0.peerjs.com wss://0.peerjs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0WnlclaSQGhsdsQy3Pyh1A3+VYN3RNzdxnEKIpHyYPo=' 'wasm-unsafe-eval'; connect-src 'self' https://storage.googleapis.com/mediapipe-models/pose_landmarker/ https://0.peerjs.com wss://0.peerjs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -379,7 +379,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 
 <script src="lib/peerjs.min.js"></script><script src="lib/qrcode.js"></script>
 <script type="module">
-const BUILD='1129.2029';let updT=0,updShown=false;
+const BUILD='1130.1330';let updT=0,updShown=false;
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const cv=$('#cv'),video=$('#vid');let g=cv.getContext('2d');const g0=g;try{Object.defineProperty(g0,'shadowBlur',{get(){return 0},set(){}})}catch(e){}
@@ -1226,12 +1226,12 @@ $('#bSwap').onclick=e=>{e.stopPropagation();swapLanes()};
 function cycleZoom(){$('#tZoom').onclick()}
 ['pointerdown','touchstart','mousedown'].forEach(ev=>pipC.addEventListener(ev,e=>{e.stopPropagation()},{passive:true}));pipC.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();cycleZoom()});
 $('#tZoom').onclick=()=>{S.camZ=ZL[(ZL.indexOf(S.camZ)+1)%ZL.length];store.set('set',S);syncZoom();SFX.select();toast(`카메라 범위: ${ZN[S.camZ]} — ${S.camZ===1?'넓게 다 보여요':'가운데 폭만 인식해요 · 양옆 사람은 무시해요'}`,3500)};
-$('#tFace').onclick=()=>{S.faces=!S.faces;P.forEach(p=>p.face=null);bcast();store.set('set',S);syncMenu();SFX.select();toast(S.faces?'얼굴 사진 켬: 플레이어가 들어오면 사진을 찍어요.':'얼굴 사진 끔: 만화 얼굴을 쓰고 사진은 찍지 않아요.',4500)};
+$('#tFace').onclick=()=>{S.faces=!S.faces;noFace0=false;P.forEach(p=>p.face=null);bcast();store.set('set',S);syncMenu();SFX.select();toast(S.faces?'얼굴 사진 켬: 플레이어가 들어오면 사진을 찍어요.':'얼굴 사진 끔: 만화 얼굴을 쓰고 사진은 찍지 않아요.',4500)};
 $('#tSfx').onclick=()=>{S.sfx=!S.sfx;applyVol();store.set('set',S);syncMenu();SFX.select()};
 $('#bStart').onclick=$('#title').onclick=e=>{if(state!=='title')return;e.stopPropagation();enterFs();initAudio();if(AC&&AC.state==='suspended')AC.resume();SFX.select();playSong('menu');try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}
  $('#bGo').disabled=true;$('#bGo').textContent='카메라 켜는 중…';
  if(!hpDone&&!MP.startsWith('%%')&&S.cat!=='pad'){state='hphoto';hpStage='wait';hpReset();show('hphoto');playSong('menu');initCamera().then(()=>{if(state!=='hphoto')return;if(!motion||!stream){hpDone=true;goMenu()}else if(S.faces&&!P[0].face){hpStage='live';hpReset()}else hpBodyGo()})}else{goMenu();initCamera()}};
-let hpStage='',hpT=0,hpShot=null,hpDone=false,hpOk=0;
+let hpStage='',hpT=0,hpShot=null,hpDone=false,hpOk=0,noFace0=false;
 function hpBodyGo(){hpStage='body';hpOk=0;$('#hpv').hidden=false;$('#hpf').hidden=true;$('#hpRes').hidden=true;$('#hpBtns').hidden=true;$('#hpBody').hidden=false;$('#hpMsg').textContent='한 걸음 뒤로 가서 머리부터 무릎까지 보이게 서요';fitCards()}
 function hpFinish(){hpStage='';hpDone=true;$('#hpBody').hidden=true;goMenu();renderLobby()}
 function hpReset(){hpShot=null;$('#hpv').hidden=false;$('#hpf').hidden=true;$('#hpRes').hidden=true;$('#hpBody').hidden=true;$('#hpBtns').hidden=false;$('#hpTake').disabled=hpStage!=='live'}
@@ -1247,10 +1247,10 @@ function hpLoop(dt){const c=$('#hpv'),x=c.getContext('2d');if(c.hidden)return;x.
  if(hpStage==='count'){hpT-=dt;x.fillStyle='rgba(0,0,0,.3)';x.fillRect(0,0,480,360);x.fillStyle='#ffd23f';x.font='900 120px "Baloo 2",system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(String(Math.max(1,Math.ceil(hpT))),240,180);
   if(hpT<=0){const f=grabFace(P[0].raw,camView());if(f){hpShot=f;hpStage='review';flashA=.7;flashC='#fff';noise(.08,.5,5000,1,'highpass');const fc=$('#hpf');fc.getContext('2d').drawImage(f,0,0);fc.hidden=false;c.hidden=true;$('#hpMsg').textContent='이 얼굴로 할까요?';$('#hpRes').hidden=false;$('#hpBtns').hidden=true;fitCards()}else{hpStage='live';toast('얼굴이 안 보였어요. 카메라를 똑바로 보고 다시 해 봐요.',3500)}}}}
 $('#hpTake').onclick=()=>{if(hpStage!=='live')return;SFX.select();hpStage='count';hpT=3};
-$('#hpNo').onclick=()=>{SFX.select();P[0].snapN=3;if(motion&&stream)hpBodyGo();else hpFinish()};
+$('#hpNo').onclick=()=>{SFX.select();noFace0=true;P[0].face=null;P[0].snapN=3;if(motion&&stream)hpBodyGo();else hpFinish()};
 $('#hpSkip').onclick=()=>{SFX.select();hpFinish()};
 $('#hpRetake').onclick=()=>{SFX.select();hpStage='live';hpReset()};
-$('#hpUse').onclick=()=>{if(!hpShot)return;SFX.ready();P[0].face=hpShot;hpBodyGo()};
+$('#hpUse').onclick=()=>{if(!hpShot)return;SFX.ready();noFace0=false;P[0].face=hpShot;hpBodyGo()};
 async function checkUpdate(){if(JM||updShown||location.protocol==='file:'||BUILD.startsWith('%%')||/connect-src 'none'/.test(document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content||''))return;const n=Date.now();if(n-updT<120000)return;updT=n;try{const t=await (await fetch('./index.html?v='+n,{cache:'no-store'})).text(),m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&state==='menu'){updShown=true;const b=$('#bUpd');b.hidden=false}}catch(e){}}
 function goMenu(){stopSpeak();setTimeout(checkUpdate,1500);if(typeof closeRace==='function')closeRace();RACE.ph='';if(motion&&camWanted&&!stream&&!document.hidden)openCam().catch(()=>{});state='menu';P.forEach(p=>{if(p.gone)dropP(p);p.pending=false});renderLobby();show('menu');$('#hud').hidden=true;$('#runpads').hidden=true;playSong('menu');syncMenu()}
 $('#bGo').onclick=()=>{if(S.mode==='race'){SFX.select();raceGo();return}if(G[S.mode]?.pad){if(!padPlayers().length){applyHost();renderLobby();syncMenu();toast('연결된 폰이 없어서 이 기기 화면으로 조작해요 (왼쪽 스틱 · 오른쪽 A/B). 폰을 더 연결하면 함께 할 수 있어요.',6500)}P.forEach(p=>{if(p.gone)dropP(p)});queue=[S.mode];gi=0;P.forEach(p=>{p.stars=0;p.total=0;p.hist=[]});SFX.select();startIntro();return}if(!camReady&&hostOn())return;applyHost();P.forEach(p=>{if(p.gone)dropP(p)});queue=S.mode==='party'?['fruit','run','swim','beat','blast','dance','leak','goal','hula','ridge','fly','tennis','fish','run2'].sort(()=>Math.random()-.5).slice(0,5):[S.mode];gi=0;P.forEach(p=>{p.stars=0;p.total=0;p.hist=[]});SFX.select();
@@ -1262,18 +1262,18 @@ function startIntro(){setPoses();act().forEach(p=>{if(p.calY!=null||p.seen)p.cal
  $('#iRound').innerHTML=queue.length>1?queue.map((q,k)=>`<span class="${k<gi?'done':k===gi?'cur':''}">${k<gi?'✓ ':''}${G[q].title}</span>`).join(''):'';
  wipe=1;SFX.whoosh?.();(()=>0)(/[가-힣]/.test(game.title)?(queue.length>1?`${gi+1}라운드, ${game.title}!`:`${game.title}!`):queue.length>1?`Round ${['one','two','three','four','five'][gi]||gi+1}. ${game.title}!`:`${game.title}!`)}
 let wipe=0,demoT=0;
-const SLIDES={"fruit": [["🗡️", "팔을 휘둘러 과일을 베요"], ["💣", "폭탄은 피해요"], ["🍉", "많이 벨수록 점수 UP"]], "run": [["🏃", "제자리에서 팔을 힘차게 흔들어요"], ["🙌", "두 손 번쩍 = 점프"], ["🏁", "먼저 도착하면 1등"]], "swim": [["🏊", "팔을 저어 헤엄쳐요"], ["🔄", "가운데 나온 영법을 따라 해요"], ["🏆", "먼저 도착하면 승리"]], "beat": [["🥊", "링이 닿을 때 과녁을 펀치"], ["🎵", "박자에 맞추면 퍼펙트"], ["🔥", "연속으로 맞히면 콤보"]], "blast": [["👉", "팔을 뻗은 쪽으로 발사"], ["🙏", "두 손을 모으면 큰 대포"], ["👾", "몬스터와 보스를 물리쳐요"]], "dance": [["💃", "카드의 춤을 따라 해요"], ["⭐", "똑같이 하면 퍼펙트"], ["🎶", "신나게 끝까지"]], "leak": [["💧", "물 새는 곳에 손을 대요"], ["🦶", "발과 머리로도 막아요"], ["🌊", "물이 차기 전에 막아요"]], "goal": [["⚽", "몸을 기울여 조준해요"], ["🦵", "발을 들어 슛"], ["🧤", "막을 땐 손을 쭉 뻗어요"]], "hula": [["💫", "엉덩이를 빙글빙글"], ["↔️", "날아오는 후프는 몸을 기울여 받아요"], ["🎯", "많이 돌릴수록 점수 UP"]], "ridge": [["🙌", "두 손 번쩍 = 점프"], ["🧎", "쪼그려 앉기 = 숙이기"], ["↔️", "벽은 옆으로 비켜요"]], "fly": [["✈️", "양팔을 날개처럼 쭉"], ["↔️", "기울이면 방향 전환"], ["🏰", "장애물 피해 성까지 1등"]], "tennis": [["🎾", "움직임은 자동이에요"], ["💪", "공이 오면 팔을 휙!"], ["🌈", "맞히기만 하면 쭉 날아가요"]], "fish": [["🎣", "팔을 올렸다가 휙 던져요"], ["🐟", "물면 두 손을 번갈아 당겨요"], ["🛑", "줄이 빨개지면 잠깐 멈춰요"]], "run2": [["↔️", "몸을 기울여 줄을 바꿔요"], ["🙌", "두 손 번쩍 = 점프"], ["🧎", "쪼그려 앉기 = 슬라이드"], ["🍬", "젤리 먹고 멀리멀리"]], "bump": [["🕹️", "폰 스틱으로 굴러요"], ["💥", "친구를 밖으로 밀어내요"], ["🏆", "끝까지 남으면 승리"]], "bomb": [["🕹️", "폰 스틱으로 움직여요"], ["💣", "A 버튼으로 폭탄"], ["🔥", "폭발은 피해요"]]};
+const SLIDES={"fruit": [["🗡️", "팔을 휘둘러 과일을 베요"], ["💣", "폭탄은 피해요"], ["🍉", "많이 벨수록 점수 UP"]], "run": [["🏃", "제자리에서 팔을 힘차게 흔들어요"], ["🙌", "두 손 번쩍 = 점프"], ["🏁", "먼저 도착하면 1등"]], "swim": [["🏊", "팔을 저어 헤엄쳐요"], ["🔄", "가운데 나온 영법을 따라 해요"], ["🏆", "먼저 도착하면 승리"]], "beat": [["🥊", "링이 닿을 때 과녁을 펀치"], ["🎵", "박자에 맞추면 퍼펙트"], ["🔥", "연속으로 맞히면 콤보"]], "blast": [["👉", "팔을 뻗은 쪽으로 발사"], ["🙏", "두 손을 모으면 큰 대포"], ["👾", "몬스터와 보스를 물리쳐요"]], "dance": [["💃", "카드의 춤을 따라 해요"], ["⭐", "똑같이 하면 퍼펙트"], ["🎶", "신나게 끝까지"]], "leak": [["💧", "물 새는 곳에 손을 대요"], ["🦶", "발과 머리로도 막아요"], ["🌊", "물이 차기 전에 막아요"]], "goal": [["⚽", "몸을 기울여 조준해요"], ["🦵", "발을 들어 슛"], ["🧤", "막을 땐 손을 쭉 뻗어요"]], "hula": [["💫", "엉덩이를 빙글빙글"], ["↔️", "날아오는 후프는 몸을 기울여 받아요"], ["🎯", "많이 돌릴수록 점수 UP"]], "ridge": [["🙌", "두 손 번쩍 = 점프"], ["🧎", "쪼그려 앉기 = 숙이기"], ["↔️", "벽은 옆으로 비켜요"]], "fly": [["✈️", "양팔을 날개처럼 쭉"], ["↔️", "기울이면 방향 전환"], ["🏰", "장애물 피해 성까지 1등"]], "tennis": [["↔️", "몸을 기울여 좌우로 움직여요"], ["💪", "공이 오면 팔을 휙!"], ["🌈", "맞히기만 하면 쭉 날아가요"]], "fish": [["🎣", "팔을 올렸다가 휙 던져요"], ["🐟", "물면 두 손을 번갈아 당겨요"], ["🛑", "줄이 빨개지면 잠깐 멈춰요"]], "run2": [["↔️", "몸을 기울여 줄을 바꿔요"], ["🙌", "두 손 번쩍 = 점프"], ["🧎", "쪼그려 앉기 = 슬라이드"], ["🍬", "젤리 먹고 멀리멀리"]], "bump": [["🕹️", "폰 스틱으로 굴러요"], ["💥", "친구를 밖으로 밀어내요"], ["🏆", "끝까지 남으면 승리"]], "bomb": [["🕹️", "폰 스틱으로 움직여요"], ["💣", "A 버튼으로 폭탄"], ["🔥", "폭발은 피해요"]]};
 let slI=0,slT=0,slList=[],slVoice=false;
 function slidesFor(g){if(motion||G[g]?.pad)return SLIDES[g]||[];return (HOWTO[g]?.t||[]).map(x=>['👆',x.replace(/<[^>]+>/g,'').replace(/\.$/,'')])}
 function speak(t){if(!S.sfx||!('speechSynthesis' in window))return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=1.02;u.pitch=1.1;if(musG&&AC)musG.gain.setTargetAtTime(S.music?.12:0,AC.currentTime,.1);u.onend=u.onerror=()=>{slVoice=false;if(musG&&AC){musG.gain.setTargetAtTime(S.music?.6:0,AC.currentTime,.2);AC.resume?.().catch(()=>{})}};slVoice=true;speechSynthesis.speak(u);return true}catch(e){return false}}
 function stopSpeak(){try{speechSynthesis.cancel();slVoice=false;if(musG&&AC){musG.gain.setTargetAtTime(S.music?.6:0,AC.currentTime,.1);AC.resume?.().catch(()=>{})}}catch(e){}}
 function showSlide(i){const L=slList;if(!L.length)return;slI=i;slT=0;const[e,t]=L[i%L.length];$('#slE').textContent=e;$('#slT').textContent=t;$('#slN').innerHTML=L.map((_,k)=>`<i class="${k===i%L.length?'on':''}"></i>`).join('');const el=$('#slide');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');if(i<L.length)speak(t);if(i>=L.length-1){const b=$('#bReady');b.textContent='시작!'}}
 function slideTick(dt){if(state!=='intro'||!slList.length)return;slT+=dt;if(slT>(slVoice?6:3.4)&&!(slVoice&&slT<6))showSlide(slI+1)}
-const ISUM={"run2": "몸을 기울여 줄을 바꾸고, 두 손 번쩍 점프, 쪼그려 슬라이드! 젤리 먹고 멀리멀리!", "fish": "팔을 올렸다가 휙! 던지고, 물고기가 물면 두 손을 번갈아 당겨 영차영차!", "tennis": "움직임은 자동! 공이 오면 팔을 휘둘러 쳐요. 일찍 치면 한쪽, 늦게 치면 다른 쪽으로!", "fly": "비행기 레이스! 양팔 날개로 기울여 조종하고, 장애물은 피하며 성까지 1등으로!", "fruit": "팔을 휘둘러 과일을 쓱! 반으로 잘라요. 폭탄은 건드리지 마요!", "run": "제자리에서 팔을 힘차게 흔들면 달려요. 두 손 번쩍 = 점프!", "swim": "팔로 헤엄쳐요! 가운데에 나온 영법을 따라 하면 더 빨라요.", "beat": "과녁에 링이 닿을 때 그 자리를 펀치! 박자에 맞추면 점수가 커요.", "blast": "팔을 뻗은 쪽으로 총알이 나가요! 두 손을 모으면 큰 대포!", "dance": "오른쪽 카드의 춤 동작을 그대로 따라 해요!", "leak": "물이 새는 곳에 손·머리·발을 대서 막아요!", "goal": "승부차기! 몸을 기울여 조준하고 발을 들어 슛, 막을 땐 손을 쭉 뻗어요!", "hula": "엉덩이를 빙글빙글! 날아오는 후프는 몸을 기울여 받아요.", "ridge": "빨간 허들은 점프, 보라 막대는 숙이기, 파란 벽은 옆으로 비켜요!", "bump": "폰 스틱으로 굴러가서 친구를 밖으로 밀어내요!", "bomb": "폰 스틱으로 움직이고 A로 폭탄! 폭발은 피해요."};
+const ISUM={"run2": "몸을 기울여 줄을 바꾸고, 두 손 번쩍 점프, 쪼그려 슬라이드! 젤리 먹고 멀리멀리!", "fish": "팔을 올렸다가 휙! 던지고, 물고기가 물면 두 손을 번갈아 당겨 영차영차!", "tennis": "몸을 기울여 좌우로 움직이고, 공이 오면 팔을 휘둘러 쳐요. 일찍 치면 한쪽, 늦게 치면 다른 쪽으로!", "fly": "비행기 레이스! 양팔 날개로 기울여 조종하고, 장애물은 피하며 성까지 1등으로!", "fruit": "팔을 휘둘러 과일을 쓱! 반으로 잘라요. 폭탄은 건드리지 마요!", "run": "제자리에서 팔을 힘차게 흔들면 달려요. 두 손 번쩍 = 점프!", "swim": "팔로 헤엄쳐요! 가운데에 나온 영법을 따라 하면 더 빨라요.", "beat": "과녁에 링이 닿을 때 그 자리를 펀치! 박자에 맞추면 점수가 커요.", "blast": "팔을 뻗은 쪽으로 총알이 나가요! 두 손을 모으면 큰 대포!", "dance": "오른쪽 카드의 춤 동작을 그대로 따라 해요!", "leak": "물이 새는 곳에 손·머리·발을 대서 막아요!", "goal": "승부차기! 몸을 기울여 조준하고 발을 들어 슛, 막을 땐 손을 쭉 뻗어요!", "hula": "엉덩이를 빙글빙글! 날아오는 후프는 몸을 기울여 받아요.", "ridge": "빨간 허들은 점프, 보라 막대는 숙이기, 파란 벽은 옆으로 비켜요!", "bump": "폰 스틱으로 굴러가서 친구를 밖으로 밀어내요!", "bomb": "폰 스틱으로 움직이고 A로 폭탄! 폭발은 피해요."};
 const HOWTO={
  run2:{uses:['몸 기울이기','두 손 번쩍','쪼그려 앉기'],m:['쿠키가 3줄 길을 달려요. <b>몸을 왼쪽·오른쪽으로 기울이면</b> 그 줄로, 똑바로 서면 가운데 줄!','<b>갈색 상자</b>는 <b>두 손 번쩍</b>(점프), <b>보라 막대</b>는 <b>쪼그려 앉기</b>(슬라이드), <b>빨간 벽</b>은 옆 줄로 피해요.','<b>분홍 젤리</b>를 모으고 🧲자석 · 🍄거대화 · 🚀부스터 · 💖회복을 먹어요!','<b>💖 기운</b>이 점점 줄어요. 부딪히면 더 줄어요. 끝까지 멀리 달려요!'],t:['◀ ▶ 버튼으로 줄을 바꿔요.','점프·슬라이드 버튼으로 장애물을 피해요.','젤리와 아이템을 모아 멀리 달려요!']},
  fish:{uses:['던지기','두 손 당기기'],m:['<b>팔을 머리 위로</b> 올렸다가 <b>앞으로 휙</b> 휘두르면 낚싯줄을 던져요. 세게 던질수록 멀리 가요!','물고기가 미끼를 물면 <b>"물었다!"</b> 신호가 떠요.','<b>두 손을 번갈아 아래로 당겨요</b> (밧줄 당기듯 영차영차). 물고기가 버틸 때(빨간 줄)는 <b>잠깐 멈춰요</b> — 계속 당기면 줄이 끊어져요!','꼬마 물고기부터 <b>상어·고래</b>까지! 큰 물고기일수록 점수가 커요.'],t:['꾹 누르고 있다가 떼면 던져요. 길게 누를수록 멀리!','물면 화면을 연타해서 감아요.','줄이 빨개지면 잠깐 멈춰요!']},
- tennis:{uses:['팔 스윙','몸 기울이기'],m:['내 캐릭터는 <b>공을 향해 저절로 움직여요</b>. 나는 <b>치기만</b> 하면 돼요!','공이 오면 <b>초록 링</b>이 내 손 쪽으로 작아져요. 링이 초록일 때 <b>팔을 휘둘러요</b>!','맞히기만 하면 공이 <b>코트 안으로 쭉</b> 날아가요. 천천히 휘둘러도 괜찮아요!','혼자면 컴퓨터와, 2명이면 서로 겨뤄요. 정해진 점수를 먼저 따면 승리!'],t:['공이 오면 화면을 눌러 쳐요.','누른 위치(왼쪽·오른쪽)로 공이 날아가요.','정해진 점수를 먼저 따면 승리!']},
+ tennis:{uses:['팔 스윙','몸 기울이기'],m:['<b>몸을 왼쪽·오른쪽으로 기울이면</b> 내 캐릭터가 그쪽으로 움직여요. 공이 떨어질 <b>동그라미</b>로 가요!','공이 오면 <b>초록 링</b>이 내 손 쪽으로 작아져요. 링이 초록일 때 <b>팔을 휘둘러요</b>!','맞히기만 하면 공이 <b>코트 안으로 쭉</b> 날아가요. 천천히 휘둘러도 괜찮아요!','혼자면 컴퓨터와, 2명이면 서로 겨뤄요. 정해진 점수를 먼저 따면 승리!'],t:['공이 오면 화면을 눌러 쳐요.','누른 위치(왼쪽·오른쪽)로 공이 날아가요.','정해진 점수를 먼저 따면 승리!']},
  fly:{uses:['양팔 날개','몸 기울이기','팔 올리기·내리기'],m:['<b>양팔을 옆으로 쭉</b> 벌리면 비행기가 날아요. 팔을 내리면 천천히 떨어져요.','<b>왼쪽으로 기울이면 왼쪽</b>, 오른쪽으로 기울이면 오른쪽으로 돌아요.','팔을 <b>어깨보다 위로</b> 올리면 위로, <b>아래로</b> 내리면 아래로 날아요. <b>날개를 퍼덕이면</b> 부스트!','<b>먹구름·풍선·새·마주 오는 비행기</b>를 피하고, <b>코인</b>과 <b>파란 부스터 아치</b>를 지나며 <b>성까지 1등</b>으로 도착해요!'],t:['손가락을 화면에 대고 움직여 비행기를 조종해요.','손가락을 왼쪽·오른쪽으로 옮기면 방향, 위·아래로 옮기면 높이가 바뀌어요.','코인을 모으고 파란 부스터 아치를 지나면 빨라져요.','장애물은 피하고 라이벌 비행기보다 먼저 성에 도착해요!']},
  dance:{uses:['온몸','따라 하기'],m:['내 몸 바로 뒤에 <b>빛나는 댄서</b>가 있어요. 댄서와 <b>똑같은 자세</b>를 만들어요 (거울처럼).','위쪽 <b>그림 카드</b>가 다음 동작이에요. 카드가 하얀 선에 닿을 때 그 자세! 딱 맞으면 <b>PERFECT</b>.','<b>노란 골드 카드</b>는 점수 2배! 쪼그려 앉는 동작도 있어요.'],t:['박자에 맞춰 화면을 톡 눌러요.','그림 카드가 하얀 선에 닿을 때 누르면 PERFECT!','노란 골드 카드는 점수 2배!']},
  leak:{uses:['손','머리','발'],m:['나는 바닷속 <b>유리방</b> 안에 있어요. 물고기가 유리를 <b>쾅</b> 치면 금이 가요.','금이 간 곳에 <b>손·머리·발</b>을 대고 잠깐 있으면 <b>막혀요!</b> 여러 곳을 동시에 막아야 할 때도 있어요 (트위스터처럼!).','안 막으면 <b>물이 차올라요</b>. 머리나 발로 막으면 보너스!'],t:['금이 간 곳을 손가락으로 꾹 누르고 있어요.','여러 손가락으로 동시에 막아도 돼요.','물이 가득 차기 전에 막아요!']},
@@ -1439,7 +1439,7 @@ let lobbyT=0;
 const FU=new WeakMap(),fu=c=>{if(!FU.has(c))FU.set(c,c.toDataURL('image/jpeg',.6));return FU.get(c)};
 function renderLobby(){if(['menu','qr','title'].includes(state)){applyHost();const hb=$('#bHostPad');if(hb&&typeof syncMenu==='function'&&!renderLobby.busy){renderLobby.busy=1;try{syncMenu()}finally{renderLobby.busy=0}}}const html=P.filter(p=>p.on).map(p=>`<span class="pch" style="background:${PCOL[p.i]}">${p.face&&S.faces?`<img src="${fu(p.face)}" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff">`:''}${PNAME[p.i]} <small>${p.i===0?'이 기기':p.gone?'연결 끊김':p.pending?'다음 게임부터':p.seen?'준비됨':'연결됨'}</small>${p.i?`<button type="button" class="kick" data-kick="${p.i}" aria-label="Remove ${PNAME[p.i]}">×</button>`:(S.faces&&motion?`<button type="button" class="kick" data-photo="1" aria-label="New photo" title="New photo">↺</button>`:'')}</span>`).join('');
  for(const id of['#lobby','#qlist']){const el=$(id);if(el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}}$('#bAdd').hidden=!MPOK()}
-document.addEventListener('click',e=>{if(e.target.closest('[data-photo]')){P[0].face=null;renderLobby();toast('다음 게임을 시작할 때 들어오면 새 사진을 찍어요.',4500);return}const b=e.target.closest('[data-kick]');if(!b)return;const k=Number(b.dataset.kick);if(k>=1&&k<=3){dropP(P[k]);secret=hex(16);drawQR();toast(`${PNAME[k]} 플레이어를 내보냈어요. 새 참여 코드를 만들었어요.`,4000)}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-photo]')){noFace0=false;P[0].face=null;renderLobby();toast('다음 게임을 시작할 때 들어오면 새 사진을 찍어요.',4500);return}const b=e.target.closest('[data-kick]');if(!b)return;const k=Number(b.dataset.kick);if(k>=1&&k<=3){dropP(P[k]);secret=hex(16);drawQR();toast(`${PNAME[k]} 플레이어를 내보냈어요. 새 참여 코드를 만들었어요.`,4000)}});
 $('#bAdd').onclick=async()=>{SFX.select();show('qr');drawQR();await hostNet();drawQR()};
 $('#bQrNew').onclick=async()=>{SFX.select();secret=hex(16);drawQR();if(!peer)await hostNet();drawQR();toast('새 코드를 만들었어요. 이미 들어온 폰은 그대로 연결돼요.',4000)};
 $('#bQrDone').onclick=()=>{SFX.select();show('menu')};
@@ -1642,29 +1642,36 @@ function drawBall(x,y,r,rot,gold){g.save();g.translate(x,y);g.rotate(rot);const 
  g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=Math.max(1,r*.06);g.beginPath();g.arc(0,0,r,0,TAU);g.stroke();g.restore()}
 /* ===================== PENALTY SHOOTOUT (페널티킥): take turns kicking and keeping — vs CPU, or head-to-head with 2 players ===================== */
 G.goal={title:'페널티킥',th:[100,180,260],
- cfg(){return mixLv({kids:{kicks:5,aimT:7,fly:1.15,cpuSave:.2,cpuAcc:.55,reach:.75,swing:.55},family:{kicks:5,aimT:6,fly:.95,cpuSave:.38,cpuAcc:.7,reach:.9,swing:.8},pro:{kicks:5,aimT:5,fly:.75,cpuSave:.55,cpuAcc:.85,reach:1.05,swing:1.1}})},
+ cfg(){return mixLv({kids:{kicks:5,aimT:7,fly:1.55,cpuSave:.2,cpuAcc:.55,reach:.85,swing:.55,win:.5},family:{kicks:5,aimT:6,fly:1.3,cpuSave:.38,cpuAcc:.7,reach:.95,swing:.8,win:.42},pro:{kicks:5,aimT:5,fly:1.02,cpuSave:.55,cpuAcc:.85,reach:1.05,swing:1.1,win:.33}})},
  init(){const c=this.c=this.cfg();this.t=0;this.done=false;$('#runpads').hidden=true;const ps=act();
   // matches: 2 players → head-to-head, otherwise everyone vs CPU
   this.M=ps.length===2?[{s:[ps[0].i,ps[1].i],g:[0,0],n:[0,0],h:[[],[]]}]:ps.map(p=>({s:[p.i,'cpu'],g:[0,0],n:[0,0],h:[[],[]]}));
   this.turn=0;this.newTurn();this.over=false},
  roleOf(p){for(const m of this.M){const k=m.s.indexOf(p.i);if(k>=0)return k===this.turn%2?'kick':'keep'}return 'keep'},
- newTurn(){this.ph='aim';this.pt=0;for(const m of this.M){const ki=this.turn%2;m.k={side:ki,u:0,v:.45,au:0,av:.45,kicked:false,run:0,res:'',tu:0,tv:0,cpuT:rnd(1.6,2.6),dive:null,best:0,cu:0,cv:0,kk:0}}},
+ newTurn(){this.ph='aim';this.pt=0;for(const m of this.M){const ki=this.turn%2;m.k={side:ki,u:0,v:.45,au:0,av:.45,kicked:false,run:0,res:'',tu:0,tv:0,cpuT:rnd(1.6,2.6),dive:null,best:0,cu:0,cv:0,kk:0,ah:[],ku:0,kv:0}}},
  // goal rectangles (screen) for the two views
- gKick(V){return{x0:V.x+V.w*.16,x1:V.x+V.w*.84,top:V.y+V.h*.27,bot:V.y+V.h*.58}},
+ gKick(V){return{x0:V.x+V.w*.22,x1:V.x+V.w*.78,top:V.y+V.h*.25,bot:V.y+V.h*.5}},
  gKeep(p){const R=refOf(p),V=VP(p),sw=R.sw;return{x0:Math.max(V.x+6,R.x-sw*7.2),x1:Math.min(V.x+V.w-6,R.x+sw*7.2),top:R.y-sw*4.5,bot:Math.min(H-4,R.y+sw*2.5),R,sw}},
  toScr(G0,u,v){return{x:lerp(G0.x0,G0.x1,(u+1)/2),y:lerp(G0.bot,G0.top,v)}},
  isHuman(x){return x!=='cpu'&&P[x]&&P[x].on},
  aimOf(p,m){const k=m.k;if(!motion){const h=p.hands.find(h=>h.ok);if(h){const G0=this.gKick(VP(p));k.au=clamp((h.x-G0.x0)/(G0.x1-G0.x0)*2-1,-1,1);k.av=clamp((G0.bot-h.y)/(G0.bot-G0.top),0,1);k.touch=true}else if(k.touch){k.touch=false;return true}return false}
-  const B=bodyOf(p);if(!B)return false;const lean=(B.sx-B.hx)/B.sw,l=B.l;k.au=clamp(lerp(k.au,lean*2.2,.2),-1,1);const wy=Math.min(l[15].v>.4?l[15].y:1e9,l[16].v>.4?l[16].y:1e9),hv=wy<1e8?clamp((B.sy-wy)/(B.sw*1.6)+.4,0,1):.4;k.av=lerp(k.av,hv,.2);
+  const B=bodyOf(p);if(!B)return false;const l=B.l,a=l[27],b=l[28],fe=a.v>.45&&b.v>.45;
+  // aim left/right = direction of the whole body (shoulders over the feet) + the kicking foot pointing sideways
+  const base=fe?(a.x+b.x)/2:B.hx,body=(B.sx-base)/B.sw,foot=fe?((a.y<b.y?a.x:b.x)-B.hx)/B.sw*.35:0,want=clamp(body*2.4+foot,-1,1);
+  // height: hands raised above the shoulders = high shot, otherwise a mid-height shot
+  const wy=Math.min(l[15].v>.4?l[15].y:1e9,l[16].v>.4?l[16].y:1e9),hv=wy<1e8&&wy<B.sy-B.sw*.6?.75:.4;
   // kick: one foot comes up (or, if the feet are out of view, a fast arm swing)
-  const a=l[27],b=l[28];let kick=false;if(a.v>.45&&b.v>.45){kick=Math.abs(a.y-b.y)>B.sw*.55}else{kick=p.hands.some(h=>h.ok&&h.sp>B.sw*15)}return kick},
- shoot(m){const k=m.k,c=this.c;if(k.kicked)return;k.kicked=true;k.fly=c.fly;k.tu=clamp(k.au+rnd(-.08,.08),-1.05,1.05);k.tv=clamp(k.av+rnd(-.06,.06),-.02,1.02);k.ft=0;this.ph='fly';SFX.whistle?.();tone(160,.12,'sine',.5,null,.4);noise(.1,.35,1800,1,'bandpass');
-  const keeper=m.s[1-k.side];if(!this.isHuman(keeper)){const edge=Math.min(1,Math.abs(k.tu))*.55+(k.tv>.7?.25:0),guess=Math.random()<c.cpuSave*(1-edge*.8)+.12;k.dive=guess?{u:k.tu+rnd(-.15,.15),v:k.tv}:{u:-Math.sign(k.tu||1)*rnd(.4,.8),v:rnd(.2,.6)}}},
+  let kick=false;if(fe){kick=Math.abs(a.y-b.y)>B.sw*.55}else{kick=p.hands.some(h=>h.ok&&h.sp>B.sw*15)}
+  // freeze the aim while the leg is coming up, so lifting the foot never drags the shot
+  if(!kick&&!(fe&&Math.abs(a.y-b.y)>B.sw*.3)){k.au=clamp(lerp(k.au,want,.22),-1,1);k.av=lerp(k.av,hv,.15)}
+  k.ah.push([this.pt,k.au,k.av]);while(k.ah.length>40)k.ah.shift();return kick},
+ shoot(m){const k=m.k,c=this.c;if(k.kicked)return;k.kicked=true;k.fly=c.fly;k.ku=Math.sin(this.t*1.7)*.18+k.au*.12;{const h0=k.ah.find(q=>q[0]>=this.pt-.18)||[0,k.au,k.av];k.au=h0[1];k.av=h0[2]}k.tu=clamp(k.au,-.92,.92);k.tv=clamp(k.av,.05,.9);k.ft=0;this.ph='fly';SFX.whistle?.();tone(160,.12,'sine',.5,null,.4);noise(.1,.35,1800,1,'bandpass');
+  const keeper=m.s[1-k.side];if(!this.isHuman(keeper)){const edge=Math.min(1,Math.abs(k.tu))*.55+(k.tv>.7?.25:0),guess=Math.random()<c.cpuSave*(1-edge*.8)+.12;k.dive=guess?{u:clamp(k.tu+rnd(-.12,.12),-1,1),v:k.tv}:{u:-Math.sign(k.tu||1)*rnd(.4,.8),v:rnd(.2,.6)}}},
  cpuKick(m){const c=this.c,k=m.k;const u=(Math.random()<.5?-1:1)*rnd(.35,.95),v=rnd(.1,.8);k.au=u*(Math.random()<c.cpuAcc?1:.4);k.av=v;this.shoot(m)},
  update(dt){const c=this.c;this.t+=dt;this.pt+=dt;if(this.over){if(this.pt>2.2)this.done=true;return}
   for(const m of this.M){const k=m.k,kick=m.s[k.side],keep=m.s[1-k.side];
    if(this.ph==='aim'&&!k.kicked){if(this.isHuman(kick)){const p=P[kick],go=this.aimOf(p,m);if((go&&this.pt>.8)||this.pt>c.aimT){if(this.pt>c.aimT)floatT(VP(p).x+VP(p).w/2,H*.4,'자동 슛!','#fff',34,true);this.shoot(m)}}else if(this.pt>k.cpuT)this.cpuKick(m)}
-   if(this.isHuman(keep)&&k.kicked&&!k.res){const p=P[keep],G0=this.gKeep(p),tg=this.toScr(G0,-k.tu,k.tv),rr=G0.sw*.55;if(k.ft>k.fly-.25){const n=p.hands.filter(h=>h.ok&&Math.hypot(h.x-tg.x,h.y-tg.y)<rr*2.2+G0.sw*.25*c.reach).length;k.best=Math.max(k.best,n);const B=bodyOf(p);if(B&&n===0&&Math.abs(tg.x-B.sx)<B.sw*.7&&tg.y>B.sy-B.sw&&tg.y<B.hy)k.best=Math.max(k.best,1)}}
+   if(this.isHuman(keep)&&k.kicked&&!k.res){const p=P[keep],G0=this.gKeep(p),tg=this.toScr(G0,-k.tu,k.tv),rr=G0.sw*.55;if(k.ft>k.fly-c.win){const n=p.hands.filter(h=>h.ok&&Math.hypot(h.x-tg.x,h.y-tg.y)<rr*2.2+G0.sw*.25*c.reach).length;k.best=Math.max(k.best,n);const B=bodyOf(p);if(B&&n===0&&Math.abs(tg.x-B.sx)<B.sw*.7&&tg.y>B.sy-B.sw&&tg.y<B.hy)k.best=Math.max(k.best,1)}}
    if(k.kicked&&!k.res){k.ft+=dt;if(k.ft>=k.fly)this.judge(m)}}
   if(this.M.every(m=>m.k.res)&&this.ph!=='res'){this.ph='res';this.pt=0}
   if(this.ph==='res'&&this.pt>2){this.turn++;if(this.finished()){this.over=true;this.pt=0;this.endBonus()}else this.newTurn()}},
@@ -1684,7 +1691,7 @@ G.goal={title:'페널티킥',th:[100,180,260],
   g.fillStyle='rgba(255,255,255,.12)';g.fillRect(G0.x0,G0.top,G0.x1-G0.x0,G0.bot-G0.top);g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1.5;const nw=(this.netT||0)*Math.sin(t*30)*6;for(let x=G0.x0;x<=G0.x1;x+=(G0.x1-G0.x0)/18){g.beginPath();g.moveTo(x,G0.top);g.lineTo(x+nw,G0.bot);g.stroke()}for(let y=G0.top;y<=G0.bot;y+=(G0.bot-G0.top)/8){g.beginPath();g.moveTo(G0.x0,y);g.lineTo(G0.x1,y);g.stroke()}
   g.strokeStyle='#fff';g.lineWidth=Math.max(6,V.w*.012);g.beginPath();g.moveTo(G0.x0,G0.bot);g.lineTo(G0.x0,G0.top);g.lineTo(G0.x1,G0.top);g.lineTo(G0.x1,G0.bot);g.stroke();
   // keeper in the goal (CPU or the other player, mirrored)
-  const gh=(G0.bot-G0.top)*.9,kx=(G0.x0+G0.x1)/2,ky=G0.bot;let du=0,dv=0,rot=0;if(k.kicked){const q=clamp(k.ft/k.fly*1.4);if(this.isHuman(keep)){const kp=P[keep],KG=this.gKeep(kp),B=bodyOf(kp);if(B){du=-((B.sx-KG.R.x)/((KG.x1-KG.x0)/2));rot=-(B.sx-B.hx)/B.sw*.6}}else if(k.dive){du=k.dive.u*q*.85;dv=(k.dive.v-.3)*q*.6;rot=k.dive.u*q*1.1}}else{du=Math.sin(t*2)*.08}
+  const gh=(G0.bot-G0.top)*.9,kx=(G0.x0+G0.x1)/2,ky=G0.bot;let du=0,dv=0,rot=0;if(k.kicked){const q=clamp(k.ft/k.fly*1.4);if(this.isHuman(keep)){const kp=P[keep],KG=this.gKeep(kp),B=bodyOf(kp);if(B){du=-((B.sx-KG.R.x)/((KG.x1-KG.x0)/2));rot=-(B.sx-B.hx)/B.sw*.6}}else if(k.dive){const e=clamp((k.ft-.15)/(k.fly*.6)),ee=1-(1-e)*(1-e)*(1-e);du=lerp(k.ku||0,k.dive.u,ee);dv=Math.max(0,k.dive.v-.25)*ee*.7;rot=(k.dive.u-(k.ku||0))*ee*1.15}}else if(!this.isHuman(keep)){du=Math.sin(t*1.7)*.18+k.au*.12;dv=Math.abs(Math.sin(t*3.4))*.03}else{const kp=P[keep],KG=this.gKeep(kp),B=bodyOf(kp);if(B)du=-((B.sx-KG.R.x)/((KG.x1-KG.x0)/2))}
   const ox=kx+du*(G0.x1-G0.x0)/2,oy=ky-dv*gh;g.save();g.translate(ox,oy);g.rotate(rot);const kc=this.isHuman(keep)?PCOL[keep]:'#263238';
   g.fillStyle=kc;rrect(-gh*.13,-gh*.62,gh*.26,gh*.36,gh*.05);g.fill();g.strokeStyle=kc;g.lineWidth=gh*.08;g.lineCap='round';g.beginPath();g.moveTo(-gh*.1,-gh*.58);g.lineTo(-gh*.32,-gh*.82);g.moveTo(gh*.1,-gh*.58);g.lineTo(gh*.32,-gh*.82);g.moveTo(-gh*.07,-gh*.27);g.lineTo(-gh*.12,0);g.moveTo(gh*.07,-gh*.27);g.lineTo(gh*.12,0);g.stroke();
   g.fillStyle='#ffd23f';g.beginPath();g.arc(-gh*.33,-gh*.84,gh*.06,0,TAU);g.arc(gh*.33,-gh*.84,gh*.06,0,TAU);g.fill();const kp=this.isHuman(keep)?P[keep]:null;if(kp&&kp.face){g.save();g.beginPath();g.arc(0,-gh*.76,gh*.12,0,TAU);g.clip();g.drawImage(kp.face,-gh*.12,-gh*.88,gh*.24,gh*.24);g.restore()}else{g.fillStyle='#f1c7a0';g.beginPath();g.arc(0,-gh*.76,gh*.11,0,TAU);g.fill()}g.restore();
@@ -1699,7 +1706,7 @@ G.goal={title:'페널티킥',th:[100,180,260],
   g.restore()},
  drawKeepView(p,m,V){const k=m.k,G0=this.gKeep(p),t=this.t,kick=m.s[k.side];g.save();g.beginPath();g.rect(V.x,V.y,V.w,V.h);g.clip();g.drawImage(bg('pitch'),V.x,V.y,V.w,V.h);
   // kicker on the spot (CPU or the other player)
-  const x=V.x+V.w/2,y=H*.405,s=Math.min(H*.13,V.w*.18),kc=this.isHuman(kick)?PCOL[kick]:KICKERS[(this.turn>>1)%4].c,run=!k.kicked?Math.sin(this.pt*8)*s*.05:0;
+  const x=V.x+V.w/2,y=H*.385,s=Math.min(H*.085,V.w*.12),kc=this.isHuman(kick)?PCOL[kick]:KICKERS[(this.turn>>1)%4].c,run=!k.kicked?Math.sin(this.pt*8)*s*.05:0;
   g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x,y+s*.03,s*.4,s*.09,0,0,TAU);g.fill();g.strokeStyle='#1d1d1f';g.lineWidth=s*.12;g.lineCap='round';g.beginPath();g.moveTo(x-s*.09,y-s*.42);g.lineTo(x-s*.14,y);g.moveTo(x+s*.09,y-s*.42);g.lineTo(x+s*.18+run,y-(k.kicked&&k.ft<.3?s*.3:0));g.stroke();
   g.fillStyle=kc;rrect(x-s*.22,y-s*.92,s*.44,s*.55,s*.1);g.fill();const kp=this.isHuman(kick)?P[kick]:null;if(kp&&kp.face){g.save();g.beginPath();g.arc(x,y-s*1.08,s*.17,0,TAU);g.clip();g.drawImage(kp.face,x-s*.17,y-s*1.25,s*.34,s*.34);g.restore()}else{g.fillStyle='#f1c7a0';g.beginPath();g.arc(x,y-s*1.08,s*.17,0,TAU);g.fill()}
   chip(x,y-s*1.55,kp?`키커: ${PNAME[kick]}`:'키커: CPU',kc,14);if(!k.kicked){const pu=.5+.5*Math.sin(t*14);txt(this.isHuman(kick)?'조준 중…':'곧 찬다!',x+s*.7,y-s*1.1,18*(1+pu*.1),'#ffd23f',.14)}
@@ -1717,6 +1724,8 @@ G.goal={title:'페널티킥',th:[100,180,260],
    g.fillStyle='rgba(0,0,0,.45)';rrect(cx-V.w*.3,y0-16,V.w*.6,58,14);g.fill();dot(m.h[me],y0,PCOL[p.i],PNAME[p.i]);dot(m.h[op],y0+26,'#fff',this.isHuman(m.s[op])?PNAME[m.s[op]]:'CPU');
    chip(cx,V.y+V.h-22,this.roleOf(p)==='kick'?`⚽ 내가 차요! (${m.g[me]} : ${m.g[op]})`:`🧤 내가 막아요! (${m.g[me]} : ${m.g[op]})`,PCOL[p.i],16)}
   if(this.netT)this.netT=Math.max(0,this.netT-.02);
+  // 2 players: clear half-and-half split — one side kicks, the other keeps
+  if(NP()===2){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(W/2-4,0,8,H);g.fillStyle='#fff';g.fillRect(W/2-1.5,0,3,H);for(const p of act()){const V=VP(p),kp=this.roleOf(p)==='kick',lb=kp?`⚽ 키커 · ${PNAME[p.i]}`:`🧤 골키퍼 · ${PNAME[p.i]}`,fs=Math.round(clamp(V.w*.035,16,26));g.font=`900 ${fs}px "Baloo 2",system-ui`;const lw=g.measureText(lb).width+fs*1.6,y=V.y+(H<560?50:66);g.fillStyle=kp?'rgba(255,170,0,.92)':'rgba(30,140,255,.92)';rrect(V.x+V.w/2-lw/2,y-fs*.95,lw,fs*1.9,fs*.9);g.fill();txt(lb,V.x+V.w/2,y,fs,'#fff',.12)}}
   if(this.ph==='res')for(const p of act()){const m=this.M.find(m=>m.s.includes(p.i));if(!m)continue;const V=VP(p),r=m.k.res,kp=this.roleOf(p)==='kick';txt(r==='goal'?(kp?'GOAL!':'실점…'):r==='save'?(kp?'막혔다!':'SAVE!'):'NO GOAL',V.x+V.w/2,H*.5,Math.min(96,V.w*.16),r==='goal'?(kp?'#ffd23f':'#ff8a80'):r==='save'?(kp?'#ff8a80':'#7ed957'):'#fff',.2)}
   if(this.over)for(const p of act()){const m=this.M.find(m=>m.s.includes(p.i));if(!m)continue;const V=VP(p),me=m.s.indexOf(p.i);txt(m.win===me?'승리!':m.win<0?'무승부':'아쉬워요!',V.x+V.w/2,H*.62,Math.min(72,V.w*.12),m.win===me?'#ffd23f':'#fff',.2)}},
  sc(i){return P[i].score},note(){return this.M.map(m=>`${PNAME[m.s[0]]} ${m.g[0]} : ${m.g[1]} ${this.isHuman(m.s[1])?PNAME[m.s[1]]:'CPU'}`).join(' · ')},hud(){const m=this.M[0];return `${Math.min(this.c.kicks,Math.floor(this.turn/2)+1)}/${this.c.kicks}`}};
@@ -1889,7 +1898,7 @@ G.fly={title:'하늘 비행',th:[90,170,250],
  sc(i){return P[i].score},note(){return act().map(p=>{const s=this.st[p.i];return`${NP()>1?PNAME[p.i]+': ':''}${s.fin?s.place+'등 도착':'도착 못 함'} · 코인 ${s.coins} · 부스터 ${s.gates} · 부딪힘 ${s.hits}`}).join(' · ')},hud(){return Math.max(0,Math.ceil(this.c.dur-this.t))}};/* ===================== TENNIS (테니스) — Wii-Sports-style: you move automatically, you only swing. 1P vs CPU, 2P head-to-head split screen + overview ===================== */
 const TCL=23.77,THW=4.115;
 G.tennis={title:'테니스',th:[60,120,180],
- cfg(){return mixLv({kids:{to:5,T:2.15,win:.8,cpu:.5,cpuP:.6,thr:3.8,aim:.75},family:{to:5,T:1.7,win:.6,cpu:.65,cpuP:.85,thr:5,aim:.85},pro:{to:7,T:1.2,win:.38,cpu:.84,cpuP:1.1,thr:8,aim:1}})},
+ cfg(){return mixLv({kids:{to:5,T:2.15,win:.8,cpu:.5,cpuP:.6,thr:3.8,aim:.75,reach:2.1,help:.45,mv:1.5},family:{to:5,T:1.7,win:.6,cpu:.65,cpuP:.85,thr:5,aim:.85,reach:1.6,help:.25,mv:1.3},pro:{to:7,T:1.2,win:.38,cpu:.84,cpuP:1.1,thr:8,aim:1,reach:1.2,help:.08,mv:1.15}})},
  init(){const c=this.c=this.cfg();this.t=0;this.done=false;$('#runpads').hidden=true;const ps=act();
   this.M=ps.length===2?[{s:[ps[0].i,ps[1].i]}]:ps.map(p=>({s:[p.i,'cpu']}));
   for(const m of this.M){m.pts=[0,0];m.x=[0,0];m.sw=[0,0];m.srv=0;m.ph='serve';m.pt=0;m.ball=null;m.rally=0;m.msg='';m.over=false}this.st={};},
@@ -1897,8 +1906,8 @@ G.tennis={title:'테니스',th:[60,120,180],
  mOf(p){return this.M?.find(m=>m.s.includes(p.i))},
  Z(side){return side?TCL+.4:-.4},
  // projection for the viewer on side v
- cam(V,v){const drop=Math.min(V.h*.46,V.w*.36),F=drop*6.5/3.5,hz=V.y+V.h*.3,cx=V.x+V.w/2;return{F,hz,cx,P:(x,z,h)=>{const X=v?-x:x,Zr=v?TCL-z:z,d=Math.max(.5,Zr+6.5);return{x:cx+X*F/d,y:hz+(3.5-h)*F/d,s:F/d}}}},
- avatar(p){const m=this.mOf(p);if(!m)return null;const v=m.s.indexOf(p.i),V=VP(p),C=this.cam(V,v),q=C.P(m.x[v],this.Z(v),0),sw=q.s*.46;return{x:q.x,y:q.y-sw*2.55,sw}},
+ cam(V,v){const D=4.2,F=V.w*.5*D/(THW*1.38),hz=V.y+V.h*.27,cx=V.x+V.w/2,Hc=clamp(V.h*.68/(F/D),2.4,9);return{F,hz,cx,P:(x,z,h)=>{const X=v?-x:x,Zr=v?TCL-z:z,d=Math.max(.5,Zr+D);return{x:cx+X*F/d,y:hz+(Hc-h)*F/d,s:F/d}}}},
+ avatar(p){const m=this.mOf(p);if(!m)return null;const v=m.s.indexOf(p.i),V=VP(p),C=this.cam(V,v),q=C.P(m.x[v],this.Z(v),0),sw=Math.min(q.s*.46,V.h*.062,V.w*.09);return{x:q.x,y:Math.min(q.y,V.y+V.h*.97)-sw*2.55,sw}},
  newShot(m,from,aimX,power){const c=this.c,to=1-from,T=c.T*(1-.28*clamp(power,0,1)),zb=to?TCL-rnd(3.5,7.5):rnd(3.5,7.5),xb=clamp(aimX,-1.15,1.15)*THW*.9;
   m.ball={from,x0:m.x[from]+(from?-.4:.4),z0:this.Z(from),xb,zb,xr:clamp(xb*1.15,-THW*1.25,THW*1.25),zr:this.Z(to),t:0,t1:T*.62,t2:T*.38,out:Math.abs(aimX)>1.05,hit:false,ht:null};m.rally++;
   tone(300+power*200,.05,'square',.25);noise(.05,.35,2500,2,'bandpass')},
@@ -1909,12 +1918,14 @@ G.tennis={title:'테니스',th:[60,120,180],
   if((m.pts[0]+m.pts[1])%2===0)m.srv=1-m.srv},
  update(dt){const c=this.c;this.t+=dt;if(this.M.every(m=>m.over&&m.pt>2.6)){this.done=true;return}
   for(const m of this.M){m.pt+=dt;if(m.over)continue;
-   for(let v=0;v<2;v++){m.sw[v]=Math.max(0,m.sw[v]-dt*3);const b=m.ball,tx=b&&b.from!==v&&!b.hit?b.xr:0;m.x[v]+=(tx-m.x[v])*Math.min(1,dt*(b?4.5:2))}
+   for(let v=0;v<2;v++){m.sw[v]=Math.max(0,m.sw[v]-dt*3);const b=m.ball,inc=b&&b.from!==v&&!b.hit,auto=inc?b.xr:0,who=m.s[v],B=motion&&this.hum(who)?bodyOf(P[who]):null;let tx=auto,sp=b?4.5:2;
+    if(B){const sd=clamp(B.lean*2.6+(B.side||0)*.45,-1.35,1.35)*THW*c.mv,me=v?-sd:sd;tx=inc?lerp(me,auto,c.help):me;sp=7}
+    m.x[v]+=(clamp(tx,-THW*1.45,THW*1.45)-m.x[v])*Math.min(1,dt*sp)}
    if(m.ph==='point'){if(m.pt>1.8){m.ph='serve';m.pt=0}continue}
    if(m.ph==='serve'){const sv=m.srv,who=m.s[sv];m.x[sv]=lerp(m.x[sv],sv?-1.2:1.2,.1);let go=false;if(this.hum(who)){const sw=this.swingOf(P[who]);if(sw&&m.pt>.8)go=true;if(m.pt>4)go=true}else go=m.pt>1.4;if(go){m.sw[sv]=1;this.newShot(m,sv,rnd(-.4,.4),.3);m.ph='rally';SFX.whistle?.()}continue}
    const b=m.ball;if(!b)continue;b.t+=dt;const rcv=1-b.from,who=m.s[rcv],ideal=b.t1+b.t2;
    if(b.t>=b.t1&&!b.bounced){b.bounced=true;tone(180,.04,'sine',.25);if(b.out){this.point(m,rcv,'OUT!');continue}}
-   if(this.hum(who)){const p=P[who];if(Math.abs(b.t-ideal)<c.win){const sw=this.swingOf(p);if(sw){const early=ideal-b.t,as=motion?clamp(early*3.2+sw.lean*.9+sw.side*.15,-1.1,1.1):clamp(((sw.x-VP(p).x)/VP(p).w*2-1)*1.1,-1.1,1.1),aim=clamp(rcv?-as:as,-c.aim,c.aim);m.sw[rcv]=1;const perf=Math.abs(b.t-ideal)<c.win*.35;p.score+=perf?3:1;floatT(this.avatar(p).x,this.avatar(p).y-this.avatar(p).sw*4,perf?'NICE SHOT!':'굿!',perf?'#ffd23f':'#7ed957',perf?44:34);this.newShot(m,rcv,aim,motion?clamp(.3+(sw.sp-1)*.5,.3,.8)+(perf?.2:0):.4);continue}}}
+   if(this.hum(who)){const p=P[who];if(Math.abs(b.t-ideal)<c.win){const sw=this.swingOf(p),far2=motion&&Math.abs(m.x[rcv]-b.xr)>c.reach;if(sw&&far2&&!b.wh){b.wh=1;const A=this.avatar(p);if(A)floatT(A.x,A.y-A.sw*4,b.xr*(rcv?-1:1)>m.x[rcv]*(rcv?-1:1)?'더 오른쪽! ▶':'◀ 더 왼쪽!','#ff8a80',34)}if(sw&&!far2){const early=ideal-b.t,as=motion?clamp(early*3.2+sw.lean*.35+sw.side*.2,-1.1,1.1):clamp(((sw.x-VP(p).x)/VP(p).w*2-1)*1.1,-1.1,1.1),aim=clamp(rcv?-as:as,-c.aim,c.aim);m.sw[rcv]=1;const perf=Math.abs(b.t-ideal)<c.win*.35;p.score+=perf?3:1;floatT(this.avatar(p).x,this.avatar(p).y-this.avatar(p).sw*4,perf?'NICE SHOT!':'굿!',perf?'#ffd23f':'#7ed957',perf?44:34);this.newShot(m,rcv,aim,motion?clamp(.3+(sw.sp-1)*.5,.3,.8)+(perf?.2:0):.4);continue}}}
    else if(b.t>=ideal-.05&&!b.cpuDone){b.cpuDone=true;const diff=Math.abs(b.xr)/THW*.35+(1-b.t2/(c.T*.38))*.4;if(Math.random()<c.cpu*(1-diff*.6)){m.sw[rcv]=1;this.newShot(m,rcv,(Math.random()<.5?-1:1)*rnd(.2,.95)*c.cpuP,rnd(.1,.6)*c.cpuP);continue}}
    if(b.t>ideal+c.win+.1){this.point(m,b.from,b.from===0?'포인트!':'포인트!')}}
   },
@@ -1927,7 +1938,7 @@ G.tennis={title:'테니스',th:[60,120,180],
   const line=(a,b)=>{const p1=P0(a[0],a[1],0),p2=P0(b[0],b[1],0);g0.beginPath();g0.moveTo(p1.x,p1.y);g0.lineTo(p2.x,p2.y);g0.stroke()};g0.strokeStyle='#fff';g0.lineWidth=3;
   line([-THW*1.33,0],[THW*1.33,0]);line([-THW*1.33,TCL],[THW*1.33,TCL]);line([-THW,0],[-THW,TCL]);line([THW,0],[THW,TCL]);line([-THW*1.33,0],[-THW*1.33,TCL]);line([THW*1.33,0],[THW*1.33,TCL]);line([-THW,6.4],[THW,6.4]);line([-THW,TCL-6.4],[THW,TCL-6.4]);line([0,6.4],[0,TCL-6.4])},
  drawNet(C){const a=C.P(-THW*1.45,TCL/2,0),b=C.P(THW*1.45,TCL/2,0),a2=C.P(-THW*1.45,TCL/2,1),b2=C.P(THW*1.45,TCL/2,.92);g.fillStyle='rgba(20,20,20,.45)';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(b2.x,b2.y);g.lineTo(a2.x,a2.y);g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(a2.x,a2.y);g.lineTo(b2.x,b2.y);g.stroke();g.strokeStyle='#333';g.lineWidth=4;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(a2.x,a2.y);g.moveTo(b.x,b.y);g.lineTo(b2.x,b2.y);g.stroke()},
- drawFar(C,m,side,v,V0h=H){const who=m.s[side],x=m.x[side];const pos=C.P(x,this.Z(side),0),s=pos.s,hh=Math.max(1.75*s,side===v?0:V0h*.11),col=this.hum(who)?PCOL[who]:'#e8432f',sw=m.sw[side];
+ drawFar(C,m,side,v,V0h=H){const who=m.s[side],x=m.x[side];const pos=C.P(x,this.Z(side),0),s=pos.s,hh=side===v?Math.min(1.75*s,V0h*.3):Math.max(1.75*s,V0h*.11),col=this.hum(who)?PCOL[who]:'#e8432f',sw=m.sw[side];
   g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(pos.x,pos.y,hh*.25,hh*.06,0,0,TAU);g.fill();g.strokeStyle='#263238';g.lineWidth=Math.max(2,hh*.07);g.lineCap='round';g.beginPath();g.moveTo(pos.x-hh*.06,pos.y);g.lineTo(pos.x-hh*.04,pos.y-hh*.45);g.moveTo(pos.x+hh*.06,pos.y);g.lineTo(pos.x+hh*.04,pos.y-hh*.45);g.stroke();
   g.fillStyle=col;rrect(pos.x-hh*.12,pos.y-hh*.82,hh*.24,hh*.4,hh*.05);g.fill();const fp=this.hum(who)?P[who]:null;if(fp&&fp.face){g.save();g.beginPath();g.arc(pos.x,pos.y-hh*.92,hh*.11,0,TAU);g.clip();g.drawImage(fp.face,pos.x-hh*.11,pos.y-hh*1.03,hh*.22,hh*.22);g.restore()}else{g.fillStyle='#f1c7a0';g.beginPath();g.arc(pos.x,pos.y-hh*.92,hh*.1,0,TAU);g.fill()}
   const ang=-1.2+sw*2.6,rx=pos.x+Math.cos(ang)*hh*.32,ry=pos.y-hh*.6+Math.sin(ang)*hh*.2;g.strokeStyle=col;g.lineWidth=Math.max(2,hh*.06);g.beginPath();g.moveTo(pos.x+hh*.1,pos.y-hh*.7);g.lineTo(rx,ry);g.stroke();g.strokeStyle='#ffd23f';g.lineWidth=Math.max(1.5,hh*.03);g.beginPath();g.ellipse(rx,ry,hh*.07,hh*.1,ang,0,TAU);g.stroke();
@@ -1940,6 +1951,7 @@ G.tennis={title:'테니스',th:[60,120,180],
    const far=1-v,fz=this.Z(far),b=m.ball,bq=b&&this.bpos(b,b.t),ballFar=bq&&(v?TCL-bq.z:bq.z)>TCL/2;
    this.drawFar(C,m,far,v,V.h);if(ballFar)this.drawBallC(C,m);this.drawNet(C);if(!ballFar)this.drawBallC(C,m);
    if(!motion)this.drawFar(C,m,v,v,V.h);else{if(!p.seen)drawGhost(p);else drawPuppet(p,.95);this.drawRacket(p,m,v)}
+   if(motion&&b&&b.from===far&&!m.over){const A=this.avatar(p);if(A){const tgt=C.P(b.xr,this.Z(v),0),me2=C.P(m.x[v],this.Z(v),0),dx=tgt.x-me2.x,ok2=Math.abs(m.x[v]-b.xr)<=this.c.reach;g.fillStyle=ok2?'rgba(126,217,87,.45)':'rgba(255,224,102,.45)';g.beginPath();g.ellipse(tgt.x,Math.min(tgt.y,V.y+V.h*.97),A.sw*1.4,A.sw*.4,0,0,TAU);g.fill();if(!ok2)txt(dx>0?'몸을 기울여 ▶':'◀ 몸을 기울여',me2.x+Math.sign(dx)*A.sw*3.2,A.y-A.sw*.5,Math.max(18,A.sw*.5),'#ffe066',.16)}}
    // timing helper: ring shrinking onto my hitting spot
    if(b&&b.from===far&&!m.over){const ideal=b.t1+b.t2,dtl=ideal-b.t;if(dtl<this.c.win+.5&&dtl>-this.c.win){const R=refOf(p),k=clamp(dtl/(this.c.win+.5)),col=Math.abs(dtl)<this.c.win?'#7ed957':'#ffd23f';g.strokeStyle=col;g.lineWidth=5;g.beginPath();g.arc(R.x+R.sw*1.3,R.y-R.sw*.6,R.sw*(.7+k*2.2),0,TAU);g.stroke();if(Math.abs(dtl)<this.c.win)txt('지금 스윙!',R.x,R.y-R.sw*4.2,Math.max(18,R.sw*.45),'#7ed957',.16)}}
    // score
@@ -1950,7 +1962,7 @@ G.tennis={title:'테니스',th:[60,120,180],
   // overview: the whole court from above
   {const m=this.M[0],w=Math.min(84,W*.07),h=w*2.1,x=W/2-w/2,y=H-h-14;g.fillStyle='rgba(0,0,0,.55)';rrect(x-6,y-6,w+12,h+12,10);g.fill();g.fillStyle='#2f74b5';g.fillRect(x,y,w,h);g.strokeStyle='#fff';g.lineWidth=1.5;g.strokeRect(x,y,w,h);g.beginPath();g.moveTo(x,y+h/2);g.lineTo(x+w,y+h/2);g.stroke();
    const map=(xx,zz)=>({x:x+w/2+xx/(THW*1.3)*w/2,y:y+h-zz/TCL*h});for(let sd=0;sd<2;sd++){const q=map(m.x[sd],this.Z(sd)),who=m.s[sd];g.fillStyle=this.hum(who)?PCOL[who]:'#e8432f';g.beginPath();g.arc(q.x,q.y,6,0,TAU);g.fill()}if(m.ball){const bq=this.bpos(m.ball,m.ball.t),q=map(bq.x,bq.z);g.fillStyle='#e7ff3c';g.beginPath();g.arc(q.x,q.y,4,0,TAU);g.fill()}}
-  if(t<12)txt(motion?'움직임은 자동! 공이 오면 팔을 휘둘러 쳐요 · 일찍/늦게 치면 방향이 바뀌어요':'공이 오면 화면을 눌러 쳐요 · 누른 위치로 공이 가요',W/2,Math.max(H*.2,(H<560?120:0))+40,Math.min(20,W*.02),'#fff',.14)},
+  if(t<12)txt(motion?'몸을 기울여 좌우로 움직여요 · 공이 오면 팔을 휘둘러 쳐요 · 일찍/늦게 치면 방향이 바뀌어요':'공이 오면 화면을 눌러 쳐요 · 누른 위치로 공이 가요',W/2,Math.max(H*.2,(H<560?120:0))+40,Math.min(20,W*.02),'#fff',.14)},
  sc(i){return P[i].score},note(){return this.M.map(m=>`${PNAME[m.s[0]]} ${m.pts[0]} : ${m.pts[1]} ${this.hum(m.s[1])?PNAME[m.s[1]]:'CPU'}`).join(' · ')},hud(){return `${this.M[0].pts[0]}:${this.M[0].pts[1]}`}};
 /* ===================== FISHING (바다 낚시): swing to cast, fish swim and bite, pull hand-over-hand to reel in — sharks and whales fight back ===================== */
 const FISH=[{k:'sm',n:'꼬마 물고기',c:'#4fc3f7',s:.55,pts:10,str:.2,sp:60,w:14},{k:'clown',n:'흰동가리',c:'#ff8a00',s:.6,pts:15,str:.3,sp:70,w:12},{k:'trop',n:'열대어',c:'#e040fb',s:.65,pts:18,str:.3,sp:80,w:11},{k:'puf',n:'복어',c:'#ffd23f',s:.7,pts:20,str:.35,sp:40,w:10},{k:'salmon',n:'연어',c:'#ff7f6e',s:.95,pts:30,str:.5,sp:95,w:10},{k:'oct',n:'문어',c:'#e57373',s:.85,pts:30,str:.5,sp:35,w:9},{k:'tuna',n:'참치',c:'#5c6bc0',s:1.2,pts:45,str:.65,sp:110,w:9},{k:'sword',n:'황새치',c:'#26a69a',s:1.3,pts:60,str:.75,sp:120,w:7},{k:'shark',n:'상어',c:'#78909c',s:1.9,pts:80,str:.85,sp:90,w:11},{k:'whale',n:'고래',c:'#3949ab',s:3.4,pts:150,str:.95,sp:40,w:7},{k:'boot',n:'낡은 장화',c:'#6d4c41',s:.6,pts:2,str:.1,sp:0,w:2}];
@@ -2276,7 +2288,7 @@ function runJoin(hid,key,fp){document.documentElement.classList.add('joinmode');
 function drawCalib(dt){const two=NP()>1;let all=true;const chips=[];
  for(const p of act()){const V=VP(p),zx=two?V.x+V.w/2:W/2,zw=two?V.w*.86:F.w*.5,y0=F.y+F.h*.08,zh=F.h*.88;const l=p.lm,good=p.seen&&l&&[11,12,23,24].every(k=>l[k].v>.55);
   if(good)p.ready+=dt;else p.ready=Math.max(0,p.ready-dt*2);if(!p.ok&&p.ready>1.2){p.ok=true;p.calY=p.ay;const R=refOf(p);p.noseRel=clamp((l[0].y-R.y)/R.sw,-3.6,-1.4);SFX.ready();}
-  if(p.ok&&p.i===0&&motion&&S.faces&&!p.face&&(p.snapN||0)<3){all=false;p.snap=(p.snap??2.95)-dt;const R=refOf(p);if(p.snap>0)txt(`웃어요!  ${Math.ceil(p.snap)}`,R.x,R.y-R.sw*3.7,46,'#ffd23f',.16);
+  if(p.ok&&p.i===0&&motion&&S.faces&&!noFace0&&!p.face&&(p.snapN||0)<3){all=false;p.snap=(p.snap??2.95)-dt;const R=refOf(p);if(p.snap>0)txt(`웃어요!  ${Math.ceil(p.snap)}`,R.x,R.y-R.sw*3.7,46,'#ffd23f',.16);
    if(p.snap<=0){p.snap=null;p.snapN=(p.snapN||0)+1;const f=grabFace(P[0].raw,camView());if(f){p.face=f;flashA=.75;flashC='#fff';noise(.08,.5,5000,1,'highpass');floatT(R.x,R.y-R.sw*3.7,'찰칵!','#7ed957',46);renderLobby()}}}
   if(!p.ok)all=false;
   g.setLineDash([18,14]);g.lineWidth=6;g.strokeStyle=p.ok?'#7ed957':PCOL[p.i];g.beginPath();g.roundRect?g.roundRect(zx-zw/2,y0,zw,zh,30):g.rect(zx-zw/2,y0,zw,zh);g.stroke();g.setLineDash([]);
