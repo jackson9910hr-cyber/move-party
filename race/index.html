@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GBR62FLAIHX+yBJUWIbFXcDKjmFvhxkNAia1AIIiqrQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Re13ReogAr2qvtdC7XDvjfVpiqVb7m6EOrclsPqV3PY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>터보 서킷</title>
 <link rel="stylesheet" href="fonts.css">
@@ -521,7 +521,7 @@ function hideShowroom(){showroom.visible=false;if(preview){disposeCar(preview);p
 
 /* ---------- game state ---------- */
 let cars=[],me=null,ghost=null,ghostData=null,lapRec=[],recT=0,demo=false,demoT=99,demoShot=0,demoCar=null;
-let state='title',countT=0,raceT=0,lastBeep=9,shake=0,finishT=0,wrongT=0,bannerT=0,camMode=cfg.cam|0;
+let soloStuck=0,state='title',countT=0,raceT=0,lastBeep=9,shake=0,finishT=0,wrongT=0,bannerT=0,camMode=cfg.cam|0;
 let mmPath=null,mmS=1,mmX=0,mmZ=0;
 function newCar(o){const v=makeCar(o.type,o.color,o.num,false);return Object.assign(v,{x:0,z:0,h:0,vx:0,vz:0,steer:0,drift:false,driftDir:0,charge:0,boostT:0,nitro:.25,nitroOn:false,idx:0,prog:0,lat:0,done:0,lapStart:0,laps:[],finished:false,finishT:0,spin:0,hop:0,draft:false,padCd:0,off:false,line:0,seed:Math.random()*10,vmax:50,accel:19,turn:2.1,grip:8,offF:.52},o);}
 function gridPlace(c,slot){const back=6+slot*5;const i=(N-back)%N,lat=slot%2?3.4:-3.4;c.idx=i;c.prog=-back;c.lat=lat;c.x=TP[i].x+TR[i].x*lat;c.z=TP[i].z+TR[i].z*lat;c.h=Math.atan2(TT[i].x,TT[i].z);c.vx=c.vz=0;}
@@ -619,7 +619,10 @@ function tick(dt){
   for(const c of cars){let I=c.ai?aiInput(c):(c.pi!=null?padIn(c.pi):playerInput());if(c.finished)I={steer:I.steer,gas:false,brake:false,drift:false,nitro:false,coast:true};
     if(c.ai&&c.useN&&!c.finished)c.nitro=Math.min(1,c.nitro+dt*.025*c.useN);step(c,dt,I);if(c===me&&!c.finished)draftCheck(c);if(!demo)lapCheck(c);}
   collide();
-  if(me&&!me.finished){const t=TT[me.idx];const along=me.vx*t.x+me.vz*t.z;wrongT=along<-3?wrongT+dt:Math.max(0,wrongT-dt*2);}
+  if(me&&!me.finished){const t=TT[me.idx];const along=me.vx*t.x+me.vz*t.z;wrongT=along<-3?wrongT+dt:Math.max(0,wrongT-dt*2);
+    /* stuck against something or turned around for ~3.5 s → put the car back on the track where it stopped */
+    const sp=Math.hypot(me.vx,me.vz),rev=Math.sin(me.h)*t.x+Math.cos(me.h)*t.z<-.3;soloStuck=(raceT>4&&sp<2.5)||(rev&&sp<8)?soloStuck+dt:0;
+    if(soloStuck>3.5||wrongT>3.5){respawn(me);soloStuck=0;wrongT=0;const b=$('banner');b.textContent='제자리 복귀!';b.classList.remove('warn');b.hidden=false;bannerT=1.4;}}
   if(me&&cfg.mode==='ta'&&!me.finished){recT+=dt;if(recT>=.1){recT-=.1;lapRec.push(+me.x.toFixed(2),+me.z.toFixed(2),+me.h.toFixed(3));}}
   if(finishT>0){finishT-=dt;if(finishT<=0)showResults();}}
 
@@ -800,10 +803,10 @@ function duoLogic(dt){if(!duo.on||state!=='race')return;const S=standings();
     if(c.done!==duo.done[k]){duo.done[k]=c.done;if(c.finished){duoMsg(k,'FINISH!  '+ORDN(S.indexOf(c)+1),'#ffc21a',99,1);sfxFinish();if(duo.firstFin<0)duo.firstFin=raceT;}
       else duoMsg(k,c.done===LAPS-1?'FINAL LAP!':'LAP '+(c.done+1),'#fff',1.6,1);}
     if(c.boostT>duo.boost[k]+.3&&!c.finished){duoMsg(k,c.boostT>1.3?'SUPER TURBO!':'TURBO!',c.boostT>1.3?'#ff7a1a':'#3aa6ff',1,0);sfxBoost();}duo.boost[k]=c.boostT;
-    if(c.finished)return;const sp=Math.hypot(c.vx,c.vz),t=TT[c.idx],along=c.vx*t.x+c.vz*t.z;
+    if(c.finished)return;const sp=Math.hypot(c.vx,c.vz),t=TT[c.idx],along=c.vx*t.x+c.vz*t.z,rev=Math.sin(c.h)*t.x+Math.cos(c.h)*t.z<-.3;
     duo.wrong[k]=along<-3?duo.wrong[k]+dt:Math.max(0,duo.wrong[k]-dt*2);
-    duo.stuck[k]=raceT>4&&sp<2.5?duo.stuck[k]+dt:0;
-    if(duo.wrong[k]>3.5||duo.stuck[k]>3){respawn(c);duo.cs[k].init=false;duo.wrong[k]=0;duo.stuck[k]=0;duoMsg(k,'BACK ON TRACK','#9fe8ff',1.2,0);}});
+    duo.stuck[k]=(raceT>4&&sp<2.5)||(rev&&sp<8)?duo.stuck[k]+dt:0;
+    if(duo.wrong[k]>3.5||duo.stuck[k]>3.5){respawn(c);duo.cs[k].init=false;duo.wrong[k]=0;duo.stuck[k]=0;duoMsg(k,'BACK ON TRACK','#9fe8ff',1.2,0);}});
   duoOrbTick(dt);const both=duo.P.every(c=>c.finished);
   if(both||(duo.firstFin>=0&&raceT-duo.firstFin>40)||raceT>LAPS*150)duo.endT+=dt;
   if(duo.endT>3&&!duo.sent){duo.sent=true;const est=c=>c.finished?c.finishT:raceT+(LAPS*N-c.prog)*SEG/Math.max(30,c.vmax*.85);
