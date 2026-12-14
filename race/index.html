@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Re13ReogAr2qvtdC7XDvjfVpiqVb7m6EOrclsPqV3PY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QO2fcehHA9MUNhztNl6LFJXX3YMXyCM39dpZtzuAHq8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>터보 서킷</title>
 <link rel="stylesheet" href="fonts.css">
@@ -575,6 +575,9 @@ function step(c,dt,I){
   const sf=Math.min(1,sp/8)*(1-.42*Math.min(1,sp/55));
   c.h-=st*c.turn*sf*(c.drift?1.28:1)*(vf<-.5?-1:1)*dt;
   if((c===me&&cfg.assist||c.pi!=null)&&!c.ai&&I.steer===0&&!c.drift&&sp>4){const j=(c.idx+Math.round(18/SEG))%N;const tx=TP[j].x+TR[j].x*c.lat*.55,tz=TP[j].z+TR[j].z*c.lat*.55;const d=wrapA(Math.atan2(tx-c.x,tz-c.z)-c.h);if(Math.abs(d)<(c.pi!=null?.5:.8))c.h+=d*(c.pi!=null?.95:1.6)*dt;}
+  /* Move Party body-steered cars (kids): the head only CHOOSES a direction — the car can never turn more than ~45° away from the road, never points back, and is eased away from the edge, so it always stays on the track and keeps rolling */
+  if(c.pi!=null&&!c.ai&&!c.finished&&sp>1){const j=(c.idx+Math.round(6/SEG))%N,ta=Math.atan2(TT[j].x,TT[j].z),r=TR[c.idx];let rel=wrapA(c.h-ta);const LIM=.78;if(Math.abs(rel)>LIM)rel=Math.sign(rel)*LIM;
+    const out=Math.sin(c.h)*r.x+Math.cos(c.h)*r.z,ed=W/2-.8,near=clamp((Math.abs(c.lat)-ed*.55)/(ed*.45),0,1);if(near>0&&Math.sign(c.lat)*out>0)rel*=1-Math.min(1,near*dt*7);c.h=ta+rel;}
   fx=Math.sin(c.h);fz=Math.cos(c.h);const rx=-fz,rz=fx;
   vf=c.vx*fx+c.vz*fz;let vr=c.vx*rx+c.vz*rz;
   const grip=(c.drift?3.1:(c.off?4:c.grip))*TH.grip;const nvr=vr*Math.exp(-grip*dt);vf+=Math.abs(vr-nvr)*(c.drift?.75:.3)*Math.sign(vf||1);vr=nvr;
@@ -587,9 +590,11 @@ function step(c,dt,I){
   if(I.brake){if(vf>.5)vf-=30*dt;else vf=Math.max(-11,vf-9*dt);}
   if(!I.gas&&!I.brake)vf-=Math.sign(vf)*Math.min(Math.abs(vf),(I.coast?9:4)*dt);
   vf-=vf*(c.off?.9*(1.4-c.offF):.015)*dt;
+  if(c.pi!=null&&!c.ai&&!c.finished&&!I.brake)vf=Math.max(vf,Math.min(12,c.vmax*.3));
   c.vx=fx*vf+rx*vr;c.vz=fz*vf+rz*vr;
   c.x+=c.vx*dt;c.z+=c.vz*dt;
   trackQ(c);
+  if(c.pi!=null&&!c.ai&&!c.finished){const ed=W/2+CURB*.4;if(Math.abs(c.lat)>ed){const s=Math.sign(c.lat),r=TR[c.idx],ex=c.lat-s*ed;c.x-=r.x*ex;c.z-=r.z*ex;c.lat=s*ed;const vn=c.vx*r.x+c.vz*r.z;if(vn*s>0){c.vx-=r.x*vn;c.vz-=r.z*vn;}}}
   if(Math.abs(c.lat)>WALL){const s=Math.sign(c.lat),r=TR[c.idx],ex=c.lat-s*WALL;c.x-=r.x*ex;c.z-=r.z*ex;const vn=c.vx*r.x+c.vz*r.z;
     if(vn*s>0){c.vx-=r.x*vn*1.3;c.vz-=r.z*vn*1.3;if(c===me&&Math.abs(vn)>5){shake=Math.min(.6,Math.abs(vn)*.05);sfxHit();}}
     c.vx*=.993;c.vz*=.993;c.lat=s*WALL;c.drift=false;}
@@ -768,7 +773,7 @@ function duoParent(){try{return window.parent.__mpRace||null;}catch(e){return nu
 function padIn(i){const c=duo.P[i];if(c&&performance.now()-duo.padT[i]>2500)return aiInput(c);
   const s=duo.pad[i]|0,brake=!!(s&4),w=duo.pw&&duo.pw[i];
   // body steering = gentle nudge on top of a road-following assist (kids' wiggles don't swerve the car)
-  let steer;if(w!=null){const a=c?aiInput(c).steer:0,u=w/100,n=Math.sign(u)*Math.pow(Math.abs(u),1.4);const lv=(duo.o&&duo.o.diff)||5,ai=lv<=3?.55:lv<=6?.38:.22,me2=lv<=3?.75:lv<=6?.9:1;steer=Math.max(-1,Math.min(1,a*ai+n*me2));}else steer=((s&2)?1:0)-((s&1)?1:0);
+  let steer;if(w!=null){const a=c?aiInput(c).steer:0,u=w/100,n=Math.sign(u)*Math.pow(Math.abs(u),1.15);const lv=(duo.o&&duo.o.diff)||5,ai=lv<=3?.62:lv<=6?.48:.32,me2=lv<=3?.85:lv<=6?.95:1;steer=Math.max(-1,Math.min(1,a*ai+n*me2));}else steer=((s&2)?1:0)-((s&1)?1:0);
   return{steer,gas:!brake,brake,drift:false,nitro:!!(s&16)};}
 function duoAC(){try{const a=duoParent()&&duoParent().audio();return a&&a.state!=='closed'?a:null;}catch(e){return null;}}
 function duoStopAudio(){if(eng){try{eng.g.gain.value=0;eng.o1.stop();eng.o2.stop();eng.g.disconnect();}catch(e){}eng=null;}AC=null;}
