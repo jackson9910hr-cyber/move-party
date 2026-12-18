@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Y8zT1aNtbR5ljkZOjFBQNmh0ZU5TrPF2em01kdSIYPc=' 'wasm-unsafe-eval'; connect-src 'self' https://storage.googleapis.com/mediapipe-models/pose_landmarker/ https://0.peerjs.com wss://0.peerjs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-R36t221jPdQuykFByopvPzAUSe6tYJOLd/j06/VIXFc=' 'wasm-unsafe-eval'; connect-src 'self' https://storage.googleapis.com/mediapipe-models/pose_landmarker/ https://0.peerjs.com wss://0.peerjs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -406,7 +406,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 
 <script src="lib/peerjs.min.js"></script><script src="lib/qrcode.js"></script>
 <script type="module">
-const BUILD='1218.1700';let updT=0,updShown=false;
+const BUILD='1218.1900';let updT=0,updShown=false;
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const cv=$('#cv'),video=$('#vid');let g=cv.getContext('2d');const g0=g;try{Object.defineProperty(g0,'shadowBlur',{get(){return 0},set(){}})}catch(e){}
@@ -2157,6 +2157,8 @@ BG.field=x=>{let gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#5b8cff')
 BG.club=x=>{x.fillStyle='#120a24';x.fillRect(0,0,W,H);for(let i=0;i<9;i++){const gr=x.createRadialGradient(W*(i+.5)/9,H*.08,2,W*(i+.5)/9,H*.08,H*.5);gr.addColorStop(0,['rgba(255,61,127,.35)','rgba(79,195,247,.35)','rgba(255,210,63,.35)'][i%3]);gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,W,H)}
  x.fillStyle='#24124a';x.fillRect(0,H*.6,W,H*.4)};
 function pp(o){if(parts.length<380)parts.push(o)}
+/* 500-point targets from what a good full run can score at this level (full → 500, 3 stars at ~74%); endGame multiplies by mult·star, so divide here */
+function th500(k,full){const m=L().mult*(GBAL[k]?.star||1);full=Math.max(1,full);return[full*.3/m,full*.55/m,full/1.35/m]}
 
 /* ===================== 몸으로 OX 퀴즈: the question is read aloud, step to the O side (left) or X side (right) ===================== */
 const OXQ=[
@@ -2172,7 +2174,7 @@ const OXQ=[
  ["가장 큰 바다는 대서양이에요",0,2,"가장 큰 바다는 태평양이에요"],["상어 뼈는 말랑한 물렁뼈예요",1,2,"상어 뼈는 연골(물렁뼈)이에요"],["우주에서도 소리가 들려요",0,2,"우주에는 공기가 없어서 소리가 전해지지 않아요"],["7 곱하기 8은 56이에요",1,2,"7 × 8 = 56"],
  ["물은 0도에서 끓어요",0,2,"물은 0도에서 얼고 100도에서 끓어요"],["타조는 하늘을 날 수 있어요",0,2,"타조는 날지 못하지만 아주 빨리 달려요"],["사람 몸에서 가장 큰 기관은 피부예요",1,2,"피부가 가장 큰 기관이에요"],["거미는 곤충이에요",0,2,"곤충은 다리 6개! 거미는 8개라 곤충이 아니에요"],
  ["번개가 번쩍한 다음에 천둥소리가 들려요",1,2,"빛이 소리보다 빨라서 번개가 먼저 보여요"],["딸기 씨는 열매 바깥에 있어요",1,2,"딸기 겉의 작은 점들이 씨예요"]];
-G.ox={title:'몸으로 OX 퀴즈',th:[40,65,90],
+G.ox={title:'몸으로 OX 퀴즈',get th(){const n=this.qs?.length||Math.round((this.c||this.cfg()).n);let mx=0;for(let k=0;k<n;k++)mx+=10+Math.min(k,3);return th500('ox',mx*.9)},
  refAt(p){const V=VP(p),sw=Math.min(H*.095,V.w*.14);return{x:V.x+V.w/2,y:H-sw*2.75,sw}},
  cfg(){return mixLv({kids:{_ox:1,n:8,think:7.5,hard:0},family:{_ox:1,n:10,think:6.5,hard:1},pro:{_ox:1,n:12,think:5.5,hard:2}})},
  init(){const c=this.c=this.cfg();this.t=0;this.done=false;mvReset();const n=Math.round(c.n),cap=Math.ceil(c.hard-.01);
@@ -2209,7 +2211,7 @@ G.ox={title:'몸으로 OX 퀴즈',th:[40,65,90],
     if(this.pt<3.2)txt(String(Math.ceil(this.pt)),cx+cw/2-40,cy-ch/2+40,46,'#ff5252',.1)}
    else{const fs2=Math.min(28,cw*.04);txt(`정답은 ${q[1]?'⭕ O':'❌ X'}!`,cx,cy+ch*.12,fs2*1.25,q[1]?'#1e88ff':'#e53950',.06);g.font=`700 ${fs2*.8}px "Baloo 2",system-ui`;g.fillStyle='#5b4a7a';g.textAlign='center';g.fillText(q[3],cx,cy+ch*.33)}}
   else if(this.ph==='wait'&&this.k<0)txt('곧 첫 문제가 나와요!',W/2,H*.2,Math.min(44,W*.05),'#ffd23f',.14);
-  mvHint(motion?'정답이 O면 왼쪽으로, X면 오른쪽으로 걸어가요!':'O는 화면 왼쪽, X는 오른쪽을 눌러요!',t)},
+  if(t<10)txt(motion?'정답이 O면 왼쪽으로, X면 오른쪽으로 걸어가요!':'O는 화면 왼쪽, X는 오른쪽을 눌러요!',W/2,H*.5,Math.min(24,W*.024),'#fff',.14)},
  sc(i){return P[i].score},note(){return act().map(p=>`${NP()>1?PNAME[p.i]+': ':''}${this.st[p.i]?.ok||0} / ${this.qs.length}문제 정답`).join(' · ')},hud(){return Math.max(0,this.qs.length-Math.max(0,this.k))+'문제'}};
 
 /* ===================== 거울 변신 놀이: free play — the body becomes a butterfly, a dragon, a hero, a wizard and a pop star ===================== */
@@ -2283,7 +2285,7 @@ G.egg={title:'스쿼트 알 낳기',th:[15,28,40],
    if(o.ok&&mvOf(p).down){s.chg=this.t-mvOf(p).dn0}else if(!o.touch)s.chg=0;
    if(o.rise&&o.held>=c.big)this.lay(p,'big');
    if(o.touch){if(o.hold)s.chg+=dt;else{if(s.chg>=c.big)this.lay(p,'big');s.chg=0}}
-   const shoo=o.touch?(o.tap&&s.fox&&o.tx!=null&&Math.abs(o.tx-s.fox.x)<G0.s*.9):o.up;if(o.up&&!o.touch)s.flap=.3;
+   const shoo=o.touch?(o.tap&&s.fox&&o.tx!=null&&Math.abs(o.tx-s.fox.x)<G0.s*.9):o.upEv;if(o.up&&!o.touch)s.flap=.3;
    s.foxN-=dt;if(!s.fox&&s.foxN<=0){const sd=Math.random()<.5?-1:1,V=VP(p);s.fox={sd,x:sd<0?V.x-G0.s*.4:V.x+V.w+G0.s*.4,t:0,st:'come'};tone(220,.3,'sawtooth',.1,null,.6);floatT(G0.bx,G0.by-G0.s*1.5,'🦊 여우가 와요! 두 손 번쩍!','#ff8a00',34)}
    if(s.fox){const f=s.fox;f.t+=dt;const V=VP(p),tgt=G0.bx+f.sd*G0.bw*.55,from=f.sd<0?V.x-G0.s*.4:V.x+V.w+G0.s*.4;
     if(f.st==='come'){f.x=lerp(from,tgt,clamp(f.t/c.foxT));if(shoo){f.st='run';f.t=0;s.scare=1;p.score+=2;floatT(f.x,G0.by-G0.s*.9,'훠이! 쫓아냈어요 +2','#7ed957',36);SFX.good();for(let i=0;i<14;i++)pp({x:G0.x+rnd(-G0.s,G0.s),y:G0.y,vx:rnd(-150,150),vy:rnd(-200,-40),life:0,max:1,col:'#fff',r:4,gr:300})}else if(f.t>=c.foxT){f.st='steal';f.t=0;const n=Math.min(c.steal,Math.max(0,p.score));p.score-=n;s.eggs=Math.max(0,s.eggs-n);floatT(G0.bx,G0.by-G0.s*.9,n?`🦊 알 ${n}개를 훔쳐 갔어요!`:'🦊 킁킁… 알이 없네!','#ff5252',34);SFX.oops()}}
@@ -2318,7 +2320,7 @@ G.egg={title:'스쿼트 알 낳기',th:[15,28,40],
  sc(i){return P[i].score},note(){return act().map(p=>{const s=this.st[p.i];return`${NP()>1?PNAME[p.i]+': ':''}알 ${s?s.n:0}개 낳음 · 왕알 ${s?s.big:0} · 황금알 ${s?s.gold:0}`}).join(' · ')},hud(){return Math.max(0,Math.ceil(this.c.dur-this.t))}};
 
 /* ===================== 엉덩이 헬리콥터: hip circles spin the propeller hat, fly up to the moon; step left/right to grab stars ===================== */
-G.heli={title:'엉덩이 헬리콥터',th:[45,80,110],
+G.heli={title:'엉덩이 헬리콥터',get th(){return th500('heli',135)},
  cfg(){return mixLv({kids:{_heli:1,dur:50,kick:1.25,fall:3,storm:.12,magnet:.3},family:{_heli:1,dur:50,kick:1.1,fall:3.8,storm:.22,magnet:.24},pro:{_heli:1,dur:50,kick:1,fall:4.6,storm:.32,magnet:.18}})},
  init(){const c=this.c=this.cfg();this.t=0;this.done=false;mvReset();this.items=[];let seed=7;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
   for(let a=18;a<1400;a+=rnd(9,13)){const u=r(),k=u<c.storm&&a>40?'storm':u<c.storm+.14?'balloon':'star';this.items.push({a,x:r()*1.5-.75,k,ph:r()*TAU})}
@@ -2360,14 +2362,14 @@ G.heli={title:'엉덩이 헬리콥터',th:[45,80,110],
  sc(i){return P[i].score},note(){return act().map(p=>{const s=this.st[p.i];return`${NP()>1?PNAME[p.i]+': ':''}최고 ${Math.floor(s?.max||0)}m · 별 ${s?.stars||0}개${s?.moon?' · 🌙 달 도착':''}`}).join(' · ')},hud(){return Math.max(0,Math.ceil(this.c.dur-this.t))}};
 
 /* ===================== 용암 바닥 피하기: step onto the safe rock before the lava erupts; jump over lava waves ===================== */
-G.lava={title:'용암 바닥 피하기',th:[60,100,140],
+G.lava={title:'용암 바닥 피하기',get th(){const c=this.c||this.cfg(),gap=c.gap*1.05,z=c.warn+1+gap,w=c.warn*.8+2.4+gap,E=(c.dur-2.2)/((1-c.wave)*z+c.wave*w);return th500('lava',(12*E-4)*.85)},
  refAt(p){const V=VP(p),sw=Math.min(H*.1,V.w*.14);return{x:V.x+V.w/2,y:H-sw*2.75,sw}},
  cfg(){return mixLv({kids:{_lava:1,dur:60,warn:2.7,gap:1.5,wave:.25,win:.6},family:{_lava:1,dur:60,warn:2.1,gap:1.1,wave:.35,win:.5},pro:{_lava:1,dur:60,warn:1.55,gap:.8,wave:.45,win:.42}})},
  init(){this.c=this.cfg();this.t=0;this.done=false;mvReset();this.ev=null;this.wait=2.2;this.n=0;this.st={};for(const p of act())this.st[p.i]={ok:0,burn:0,streak:0,hurt:0,col:1,pass:0};this.erupt=[];$('#runpads').hidden=true},
  newEv(){const c=this.c;this.n++;const wave=this.n>2&&Math.random()<c.wave;if(wave){const dir=Math.random()<.5?1:-1;this.ev={k:'wave',dir,t:0,warn:c.warn*.8,speed:.55,done:new Set()};tone(160,.6,'sawtooth',.12,null,.5)}
   else{const hard=this.t>22&&Math.random()<.55,safe=hard?[Math.floor(Math.random()*3)]:[0,1,2].sort(()=>Math.random()-.5).slice(0,2);this.ev={k:'zone',safe,t:0,warn:c.warn,done:false};SFX.rumble()}},
  judge(p,ok,why){const s=this.st[p.i],R=refOf(p);if(ok){s.ok++;s.streak++;const pts=10+(s.streak>=3?2:0);p.score+=pts;floatT(R.x+this.dx(p),R.y-R.sw*3.6,why==='jump'?`점프 성공! +${pts}`:`안전! +${pts}`,'#7ed957',36,true)}else{s.burn++;s.streak=0;s.hurt=1.2;floatT(R.x+this.dx(p),R.y-R.sw*3.6,'앗 뜨거! 🔥','#ff5252',42);SFX.oops();buzzAll(200);burst(R.x+this.dx(p),mvFeet(p),['#ff6d00','#ffd23f','#3e2723'],30,H*.3,{gr:-100})}},
- dx(p){const V=VP(p);return(clamp(mvOf(p).cx,.12,.88)-.5)*V.w*.74},
+ dx(p){const V=VP(p);return clamp((mvOf(p).cx-.5)*1.07,-.34,.34)*V.w},
  colX(p,k){const V=VP(p);return V.x+V.w/2+(k-1)*V.w*.3},
  update(dt){const c=this.c;this.t+=dt;if(this.t>=c.dur){this.done=true;return}
   const now=performance.now()/1000;for(const p of act()){const s=this.st[p.i];if(!s)continue;const o=mvIn(p,dt);s.col=laneOf(mvOf(p).cx,.36,.64);s.hurt=Math.max(0,s.hurt-dt);if(o.jump||(S.lv<=3&&o.upEv)){mvOf(p).jT=now}}
@@ -2398,7 +2400,7 @@ G.lava={title:'용암 바닥 피하기',th:[60,100,140],
 
 /* ===================== 보물 파기: both hands up, then down = one dig. Dig through dirt, clay and stone to treasure chests ===================== */
 const DIGI={coin:{e:'🪙',v:1,c:'#ffd23f'},bone:{e:'🦴',v:2,c:'#fff3e0'},gem:{e:'💎',v:4,c:'#4fc3f7'},fossil:{e:'🦖',v:6,c:'#a1887f'},chest:{e:'🧰',v:10,c:'#ffb300'}};
-G.dig={title:'보물 파기',th:[25,45,65],
+G.dig={title:'보물 파기',get th(){const c=this.c||this.cfg(),its=this.items||[],n=Math.round(c.dur/1.2);let d=0,v=0,j=0;for(let k=0;k<n;k++){d+=c.per/(1+(this.hard(d)-1)*c.hard);while(j<its.length&&its[j].d<=d)v+=DIGI[its[j++].k].v}return th500('dig',v||60)},
  cfg(){return mixLv({kids:{_dig:1,dur:50,per:.62,hard:.6},family:{_dig:1,dur:50,per:.52,hard:.85},pro:{_dig:1,dur:50,per:.45,hard:1}})},
  init(){this.c=this.cfg();this.t=0;this.done=false;mvReset();this.st={};let seed=11;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};this.items=[];
   for(let d=.7;d<60;d+=.55+r()*.6){const u=r(),k=d%4<.6&&d>3?null:u<.45?'coin':u<.7?'bone':u<.88?'gem':'fossil';if(k)this.items.push({d,k,x:r()*.5-.25})}for(let d=4;d<60;d+=4)this.items.push({d,k:'chest',x:0});this.items.sort((a,b)=>a.d-b.d);
@@ -2442,7 +2444,7 @@ G.dig={title:'보물 파기',th:[25,45,65],
 
 /* ===================== 블록 탑 쌓기: reach up and grab the block from the crane, carry it over the tower, lower your hand to drop ===================== */
 const TWC=['#ff5c7a','#ffb300','#7ed957','#4fc3f7','#b388ff','#ff8a3d'];
-G.tower={title:'블록 탑 쌓기',th:[60,110,160],
+G.tower={title:'블록 탑 쌓기',th:[45,85,125],
  cfg(){return mixLv({kids:{_twr:1,dur:70,w0:.5,snap:.26,perf:.09},family:{_twr:1,dur:70,w0:.42,snap:.14,perf:.07},pro:{_twr:1,dur:70,w0:.36,snap:.06,perf:.05}})},
  init(){this.c=this.cfg();this.t=0;this.done=false;mvReset();this.st={};for(const p of act()){const V=VP(p);this.st[p.i]={bl:[{x:0,w:this.c.w0,col:'#795548'}],hold:null,fall:null,cut:[],spawn:.6,side:1,perf:0,floors:0,miss:0,cam:0,hand:-1}}$('#runpads').hidden=true},
  g0(p){const V=VP(p),bh=Math.min(H*.072,V.w*.11);return{V,bh,cx:V.x+V.w/2,base:H*.94,W:V.w}},
@@ -2479,13 +2481,13 @@ G.tower={title:'블록 탑 쌓기',th:[60,110,160],
    if(s.fall)this.block(s.fall.x,s.fall.y,s.fall.w*G0.W,bh,s.fall.col);
    for(const k of s.cut){g.save();g.translate(k.x,k.y);g.rotate(k.r);this.block(0,0,k.w,bh,k.col);g.restore()}
    if(motion){g.save();g.globalAlpha=.5;if(!p.seen)drawGhost(p);else drawPuppet(p,.55);g.restore();for(const h of p.hands)if(h.ok){g.strokeStyle=PCOL[p.i];g.lineWidth=4;g.beginPath();g.arc(h.x,h.y,p.sw*.3,0,TAU);g.stroke()}}
-   txt(`${s.floors}층`,G0.cx,Math.max(140,H*.17),Math.min(46,G0.W*.08),'#fff',.14);if(NP()>1)chip(G0.cx,Math.max(140,H*.17)-Math.min(46,G0.W*.08)*.85,PNAME[p.i],PCOL[p.i],14);g.restore()}
+   chip(G0.cx,H-26,`${NP()>1?PNAME[p.i]+' · ':''}🏢 ${s.floors}층`,NP()>1?PCOL[p.i]:'rgba(0,0,0,.55)',Math.min(24,G0.W*.045));g.restore()}
   mvHint(motion?'손을 위로 뻗어 블록을 잡고 → 탑 위로 옮겨서 → 손을 내리면 떨어져요!':'블록을 손가락으로 잡아 끌고, 떼면 떨어져요!',t)},
  sc(i){return P[i].score},note(){return act().map(p=>{const s=this.st[p.i];return`${NP()>1?PNAME[p.i]+': ':''}${s?.floors||0}층 · PERFECT ${s?.pc||0}번 · 떨어뜨림 ${s?.miss||0}번`}).join(' · ')},hud(){return Math.max(0,Math.ceil(this.c.dur-this.t))}};
 
 /* ===================== 숫자만큼 모여라: dance while the music plays; when it stops, step onto the mat with the right number and freeze ===================== */
 function dots(x,y,n,r,col){const P0={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[n];if(!P0){txt(String(n),x,y,r*3.4,col,.1);return}g.fillStyle=col;for(const[a,b]of P0){g.beginPath();g.arc(x+a*r*1.5,y+b*r*1.5,r*.62,0,TAU);g.fill()}}
-G.mingle={title:'숫자만큼 모여라',th:[50,85,115],
+G.mingle={title:'숫자만큼 모여라',get th(){const c=this.c||this.cfg(),R=(c.dur-6)/(6.25+c.find+2);return th500('mingle',(15*R+c.dur-R*(c.find+2))*.8)},
  refAt(p){const V=VP(p),sw=Math.min(H*.1,V.w*.14);return{x:V.x+V.w/2,y:H-sw*2.75,sw}},
  cfg(){return mixLv({kids:{_mgl:1,dur:80,find:5.6,max:4,fz:1.5,eTh:.65,lvl:0},family:{_mgl:1,dur:80,find:4.6,max:6,fz:1.2,eTh:.8,lvl:1},pro:{_mgl:1,dur:80,find:3.7,max:9,fz:1,eTh:.95,lvl:2}})},
  init(){this.c=this.cfg();this.t=0;this.done=false;mvReset();this.ph='dance';this.pt=rnd(5,7);this.round=0;this.q=null;this.st={};for(const p of act())this.st[p.i]={dance:0,dAcc:0,zone:1,ok:0,fz:0,fzE:0,fzN:0,res:null};musDuck(.6);$('#runpads').hidden=true},
@@ -2503,7 +2505,7 @@ G.mingle={title:'숫자만큼 모여라',th:[50,85,115],
     if(okZ){s.ok++;p.score+=10;any++;let m='딩동댕! +10';if(still){s.fz++;p.score+=5;m='딩동댕! 얼음까지 완벽 +15'}floatT(x,R.y-R.sw*3.8,m,'#7ed957',38);burst(x,H*.6,['#ffd23f','#7ed957','#fff'],30,H*.4,{gr:300,sq:true});s.res='ok'}
     else{floatT(x,R.y-R.sw*3.8,`정답은 ${this.q.show} → ${['왼쪽','가운데','오른쪽'][this.q.ans]}!`,'#ff8a80',30);s.res='no'}}any?SFX.great(any):SFX.oops()}
   else{this.round++;this.ph='dance';this.pt=rnd(5,7.5);musDuck(.6);SFX.go()}},
- dx(p){const V=VP(p);return(clamp(mvOf(p).cx,.1,.9)-.5)*V.w*.74},
+ dx(p){const V=VP(p);return clamp((mvOf(p).cx-.5)*1.19,-.36,.36)*V.w},
  draw(){const t=this.t,c=this.c,dance=this.ph==='dance';g.drawImage(bg('club'),0,0,W,H);
   const fy=H*.6,n=12,rows=6;for(let r=0;r<rows;r++)for(let i=0;i<n;i++){const y0=fy+(H-fy)*(r/rows)**1.3,y1=fy+(H-fy)*((r+1)/rows)**1.3,k=(i+r+Math.floor(t*4))%5,hue=(i*30+r*50+t*60)%360;g.fillStyle=dance?`hsla(${hue},85%,${k===0?65:45}%,${k===0?.9:.45})`:'rgba(60,70,110,.5)';const x0=W/2+(i/n-.5)*W*(1+r*.12),x1=W/2+((i+1)/n-.5)*W*(1+r*.12);g.fillRect(x0+1,y0+1,x1-x0-2,y1-y0-2)}
   if(dance){for(let i=0;i<4;i++){const a=Math.sin(t*1.5+i*1.6)*.5,x=W*(i+.5)/4;g.save();g.translate(x,0);g.rotate(a);const lg=g.createLinearGradient(0,0,0,H);lg.addColorStop(0,`hsla(${i*90+t*50},90%,60%,.35)`);lg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=lg;g.beginPath();g.moveTo(-8,0);g.lineTo(8,0);g.lineTo(W*.12,H);g.lineTo(-W*.12,H);g.fill();g.restore()}
@@ -2517,13 +2519,13 @@ G.mingle={title:'숫자만큼 모여라',th:[50,85,115],
   else if(q){const fz=this.ph==='find'&&this.pt<c.fz+.1,r=Math.min(H*.12,W*.1),cy=Math.max(120,H*.14)+r;g.fillStyle=fz?'#4fc3f7':'#ffd23f';g.beginPath();g.arc(W/2,cy,r,0,TAU);g.fill();g.strokeStyle='#fff';g.lineWidth=6;g.stroke();
    if(q.lv===0)dots(W/2,cy,q.N,r*.2,'#2a1650');else txt(q.show,W/2,cy,r*(q.show.length>2?.62:1.1),'#2a1650',0);
    if(this.ph==='find'){const f=clamp(this.pt/c.find);g.strokeStyle='#ff5252';g.lineWidth=8;g.beginPath();g.arc(W/2,cy,r+10,-Math.PI/2,-Math.PI/2+TAU*f);g.stroke();txt(fz?'❄️ 얼음! 움직이지 마요!':q.lv===0?'점 개수가 같은 곳으로!':'같은 숫자로 이동!',W/2,cy+r+34,Math.min(34,W*.04),fz?'#4fc3f7':'#fff',.14)}}
-  mvHint(motion?'음악이 멈추면 숫자가 같은 매트로 걸어가서 얼음!':'음악이 멈추면 정답 매트(왼쪽·가운데·오른쪽)를 눌러요!',t)},
+  if(dance)mvHint(motion?'음악이 멈추면 숫자가 같은 매트로 걸어가서 얼음!':'음악이 멈추면 정답 매트(왼쪽·가운데·오른쪽)를 눌러요!',t)},
  sc(i){return P[i].score},note(){return act().map(p=>{const s=this.st[p.i];return`${NP()>1?PNAME[p.i]+': ':''}정답 ${s?.ok||0}/${this.round+(this.ph!=='dance'?1:0)} · 얼음 ${s?.fz||0}번 · 춤 ${s?.dance||0}초`}).join(' · ')},hud(){return Math.max(0,Math.ceil(this.c.dur-this.t))}};
 
 /* ===================== 운동 RPG 전투: squats, hands-up magic and punches are attacks; cross your arms to block the monster ===================== */
 const RPGM=[{n:'말랑 슬라임',k:'slime',hp:70,c:'#7ed957'},{n:'방귀 버섯',k:'mush',hp:90,c:'#ff7043'},{n:'꼬마 박쥐',k:'bat',hp:105,c:'#7e57c2'},{n:'바위 골렘',k:'golem',hp:145,c:'#90a4ae'},{n:'아기 드래곤',k:'dragon',hp:200,c:'#ef5350'}];
 const RPGMV={squat:{n:'스쿼트 어택',e:'🦵',h:'쪼그려 앉았다 일어나요!',dmg:16,c:'#ffb300'},up:{n:'만세 번개 마법',e:'🙌',h:'두 손 번쩍! 내렸다 다시 번쩍!',dmg:13,c:'#4fc3f7'},punch:{n:'펀치 연타',e:'👊',h:'주먹을 앞으로 빠르게 쭉쭉!',dmg:8,c:'#ff5252'}};
-G.rpg={title:'운동 RPG 전투',th:[80,140,200],
+G.rpg={title:'운동 RPG 전투',th:[60,105,150],
  refAt(p){const V=VP(p),sw=Math.min(H*.075,V.w*.14);return{x:V.x+V.w/2,y:H-sw*2.75,sw}},
  cfg(){return mixLv({kids:{_rpg:1,dur:80,atk:7.5,wind:1.9,hpK:.7},family:{_rpg:1,dur:80,atk:7,wind:1.5,hpK:1},pro:{_rpg:1,dur:80,atk:6.5,wind:1.15,hpK:1.3}})},
  init(){this.c=this.cfg();this.t=0;this.done=false;mvReset();this.ph='intro';this.pt=1.4;this.mv=null;this.order=[];this.st={};for(const p of act())this.st[p.i]={mi:0,hp:0,max:0,hits:0,kills:0,guards:0,hurt:0,flash:0,dead:0,spawn:1,combo:0,gT:-9,sl:[]};act().forEach(p=>this.spawn(p));$('#runpads').hidden=true},
@@ -2539,8 +2541,8 @@ G.rpg={title:'운동 RPG 전투',th:[80,140,200],
      if(this.mv==='up')tone(1400,.18,'sawtooth',.1,null,.2);else if(this.mv==='punch')noise(.08,.4,1200,1,'lowpass');else{tone(120,.15,'sine',.3,null,.5);noise(.15,.3,600,1)}shake=Math.max(shake,crit?10:4);
      if(s.hp<=0){s.hp=0;s.kills++;p.score+=15;s.dead=1.1;SFX.great?.(2);burst(G0.x,G0.y,[RPGM[s.mi%RPGM.length].c,'#ffd23f','#fff'],60,H*.5,{gr:400,sq:true});floatT(G0.x,G0.y-G0.s*.9,`${RPGM[s.mi%RPGM.length].n} 물리쳤다! +15`,'#ffd23f',40)}}}}
   if(this.ph==='enemy'&&!this.strike&&this.pt<=.9){this.strike=true;this.strikeCheck()}
-  if(this.pt>0)return;
   if(this.t>=c.dur&&this.ph!=='enemy'){this.done=true;return}
+  if(this.pt>0)return;
   if(this.ph==='intro'||this.ph==='rest')this.nextMove();
   else if(this.ph==='atk'){this.ph='enemy';this.pt=c.wind+.9;this.strike=false;tone(180,.5,'sawtooth',.12,null,.6);speak('막아요!')}
   else if(this.ph==='enemy'){this.ph='rest';this.pt=.6}},
@@ -2567,14 +2569,14 @@ G.rpg={title:'운동 RPG 전투',th:[80,140,200],
    if(motion&&p.seen&&p.lm){const l=p.lm,sw=p.sw,w=l[16],e=l[14];if(w.v>.4&&e.v>.4){const a=Math.atan2(w.y-e.y,w.x-e.x);g.save();g.translate(w.x,w.y);g.rotate(a);g.fillStyle='#cfd8dc';g.beginPath();g.moveTo(sw*.1,-sw*.08);g.lineTo(sw*1.5,-sw*.05);g.lineTo(sw*1.7,0);g.lineTo(sw*1.5,sw*.05);g.lineTo(sw*.1,sw*.08);g.fill();g.fillStyle='#ffb300';g.fillRect(-sw*.05,-sw*.25,sw*.15,sw*.5);g.restore()}
     if(en&&performance.now()/1000-s.gT<.45){g.fillStyle='rgba(79,195,247,.55)';g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.ellipse(p.ax,p.ay+sw*.4,sw*1.1,sw*1.25,0,0,TAU);g.fill();g.stroke()}}
    if(s.combo>=3)chip(R.x,Math.min(H-22,mvFeet(p)+R.sw*.3),`🔥 콤보 ${s.combo}`,'#ff8a00',15);
-   const hb=Math.max(28,H*.06+(H<560?50:0));txt(`⚔️ ${s.kills}마리`,G0.V.x+G0.V.w-12,Math.max(hb,110),Math.min(22,G0.V.w*.045),'#fff',.14,'right')}
+   const hb=Math.max(28,H*.06+(H<560?50:0));{const lf=G0.V.x+G0.V.w/2<W/2-1;txt(`⚔️ ${s.kills}마리`,lf?G0.V.x+12:G0.V.x+G0.V.w-12,Math.max(hb,110),Math.min(22,G0.V.w*.045),'#fff',.14,lf?'left':'right')}}
   const top=Math.max(124,H*.15);if(this.ph==='atk'&&this.mv){const M=RPGMV[this.mv];chip(W/2,top,`${M.e} ${M.n} · ${motion?M.h:'화면을 톡톡!'} · ${Math.ceil(this.pt)}`,M.c,Math.min(24,W*.026))}
   else if(en)chip(W/2,top,motion?'🛡️ 두 팔을 X자로 가슴 앞에! 막아요!':'🛡️ 화면을 꾹 눌러 막아요!','#1e88ff',Math.min(24,W*.026));
   mvHint('',99)},
  sc(i){return P[i].score},note(){return act().map(p=>{const s=this.st[p.i];return`${NP()>1?PNAME[p.i]+': ':''}몬스터 ${s?.kills||0}마리 · 공격 ${s?.hits||0}번 · 방어 ${s?.guards||0}번`}).join(' · ')},hud(){return Math.max(0,Math.ceil(this.c.dur-this.t))}};
 
 /* ===================== 가족 줄넘기: one long rope turned across the whole screen; everybody jumps when it sweeps under the feet ===================== */
-G.rope={title:'가족 줄넘기',th:[20,38,55],
+G.rope={title:'가족 줄넘기',get th(){const c=this.c||this.cfg(),N=Math.abs(c.p0-c.p1)<1e-3?c.dur/c.p0:c.dur*Math.log(c.p0/c.p1)/(c.p0-c.p1);return th500('rope',(N+3*Math.floor(N/10))*.85)},
  refAt(p){const V=VP(p),sw=Math.min(H*.1,V.w*.14);return{x:V.x+V.w/2,y:H-sw*2.75,sw}},
  cfg(){return mixLv({kids:{_rope:1,dur:60,p0:1.75,p1:1.2,win:.62},family:{_rope:1,dur:60,p0:1.45,p1:.98,win:.52},pro:{_rope:1,dur:60,p0:1.2,p1:.8,win:.44}})},
  init(){this.c=this.cfg();this.t=0;this.done=false;mvReset();this.ang=Math.PI;this.passN=0;this.st={};for(const p of act())this.st[p.i]={ok:0,combo:0,best:0,trip:0};$('#runpads').hidden=true},
