@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-R36t221jPdQuykFByopvPzAUSe6tYJOLd/j06/VIXFc=' 'wasm-unsafe-eval'; connect-src 'self' https://storage.googleapis.com/mediapipe-models/pose_landmarker/ https://0.peerjs.com wss://0.peerjs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uvd/pQsNCdTKizMUEnHebtVs5kVVWlJW9NQ0HYUli54=' 'wasm-unsafe-eval'; connect-src 'self' https://storage.googleapis.com/mediapipe-models/pose_landmarker/ https://0.peerjs.com wss://0.peerjs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -112,7 +112,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 .jstat{font:800 17px var(--fb);color:#fff;background:rgba(0,0,0,.6);border-radius:14px;padding:8px 16px;text-align:center;max-width:92vw}
 .jbtn{position:relative;z-index:2}
 .jprv{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:16px;right:16px;text-align:center;font-size:14px;color:#ddd;margin:0}
-.joinmode #rot,.joinmode #camBadge{display:none!important}
+.joinmode #camBadge{display:none!important}
 .joinmode body,.joinmode{background:#111}
 .sc b{font:800 clamp(34px,5vw,54px)/1 var(--fh);font-variant-numeric:tabular-nums;color:#fff}
 .mid{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center}
@@ -158,8 +158,6 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 #pip{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(44px + env(safe-area-inset-bottom));z-index:7;pointer-events:auto;cursor:pointer;touch-action:none;border-radius:12px}
 #camBadge{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;font:800 12px var(--fb);background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:4px 10px;display:flex;align-items:center;gap:6px;pointer-events:none}
 #camBadge::before{content:"";width:8px;height:8px;border-radius:50%;background:#25d366}
-#rot{position:absolute;inset:0;background:var(--red);display:none;align-items:center;justify-content:center;text-align:center;font:800 30px/1.2 var(--fh);padding:30px;z-index:30}
-@media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
 @media (prefers-reduced-motion:reduce){.l1,.l2,.tag,.pill,#clock.hot{animation:none!important}}
 
 /* Turbo Circuit */
@@ -174,6 +172,10 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 .rps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
 .rp{border-radius:20px;padding:12px;border:4px solid var(--line);background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 .rp.rd{border-color:#1fa34a;background:#effaf1}
+#runpads .rp{flex-direction:row;align-items:center;background:rgba(0,0,0,.35);padding:8px;border:3px solid transparent;border-radius:22px;gap:10px;text-align:initial}#runpads .rp.p1{border-color:var(--p1)}#runpads .rp.p2{border-color:var(--p2)}
+.scr.roll{overflow-y:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch}.scr.roll .card{transform-origin:top center}
+@media (orientation:portrait) and (max-width:560px){.games.many{grid-template-columns:repeat(2,minmax(0,1fr))}.games.many .game{min-height:64px}}
+@media (orientation:portrait){#runpads .rp{gap:6px;padding:6px}#runpads .rp button{width:clamp(50px,14vw,92px);height:clamp(50px,14vw,92px);font-size:clamp(15px,4vw,24px);border-radius:16px}#runpads .rp button.jp{width:clamp(64px,18vw,120px)}}
 .rpn{display:inline-flex;align-items:center;gap:8px;color:#fff;font:800 17px var(--fb);border-radius:99px;padding:4px 14px 4px 6px}
 .rpn img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff}
 .rp svg{width:100%;max-width:230px;height:auto}
@@ -242,7 +244,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
   <div class="logo"><span class="l1">MOVE</span><span class="l2">PARTY!</span></div>
   <p class="tag">온 가족이 TV 앞에서 몸으로 하는 게임</p>
   <button id="bStart" class="pill" type="button">터치해서 시작</button>
-  <p class="hint">메인 기기(iPad·폰) 화면을 TV에 연결하고, 가로로 세워 거실 쪽을 보게 둔 뒤 2~3m 뒤로 물러나세요.</p>
+  <p class="hint">메인 기기(iPad·폰) 화면을 TV에 연결하고, 가로(추천)나 세로로 세워 거실 쪽을 보게 둔 뒤 2~3m 뒤로 물러나세요.</p>
 </section>
 
 <section id="menu" class="scr" hidden>
@@ -401,12 +403,11 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 <div id="rwrap" hidden><button id="rExit" type="button" aria-label="레이스 나가기">✕</button><button id="rSwap" type="button" aria-label="조종 바꾸기">⇄</button><canvas id="rpv"></canvas></div>
 <canvas id="ov" aria-hidden="true"></canvas><canvas id="lnk" aria-hidden="true"></canvas>
 <div id="toast" hidden></div>
-<div id="rot">기기를 가로로<br>돌려 주세요</div>
 </div>
 
 <script src="lib/peerjs.min.js"></script><script src="lib/qrcode.js"></script>
 <script type="module">
-const BUILD='1218.1900';let updT=0,updShown=false;
+const BUILD='1219.1000';let updT=0,updShown=false;
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const cv=$('#cv'),video=$('#vid');let g=cv.getContext('2d');const g0=g;try{Object.defineProperty(g0,'shadowBlur',{get(){return 0},set(){}})}catch(e){}
@@ -713,7 +714,7 @@ function juice(k,x,y,col){const n=performance.now();if(n-jzT<45)return;jzT=n;col
 const rings=[];function drawRings(dt){for(let i=rings.length-1;i>=0;i--){const o=rings[i];o.t+=dt;const q=o.t/o.max;if(q>=1){rings.splice(i,1);continue}g.globalAlpha=1-q;g.strokeStyle=o.col;g.lineWidth=10*(1-q)+2;g.beginPath();g.arc(o.x,o.y,o.r+q*H*.16,0,TAU);g.stroke()}g.globalAlpha=1}
 function buzzAll(ms){for(const p of act())if(p.i>0&&p.conn&&p.conn.open)try{p.conn.send({t:'vz',ms})}catch(e){}}
 function updFx(dt){parts=parts.filter(q=>{q.life+=dt;q.vy+=q.gr*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.99;return q.life<q.max});floats=floats.filter(f=>(f.t+=dt)<1.1);stains=stains.filter(s=>(s.t+=dt)<2.2);shake=Math.max(0,shake-dt*40);flashA=Math.max(0,flashA-dt*2.5)}
-function txt(s,x,y,size,col,stroke=.16,align='center'){g.font=`800 ${size}px "Baloo 2",system-ui,sans-serif`;g.textAlign=align;g.textBaseline='middle';g.lineJoin='round';g.lineWidth=size*stroke;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y)}
+function txt(s,x,y,size,col,stroke=.16,align='center'){g.font=`800 ${size}px "Baloo 2",system-ui,sans-serif`;if(align==='center'&&size>14){const mw=g.measureText(s).width,lim=W*.94;if(mw>lim){size=Math.max(12,size*lim/mw);g.font=`800 ${size}px "Baloo 2",system-ui,sans-serif`}}g.textAlign=align;g.textBaseline='middle';g.lineJoin='round';g.lineWidth=size*stroke;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y)}
 function drawFx(){for(const q of parts){const a=1-q.life/q.max;g.globalAlpha=a;g.fillStyle=q.col;if(q.sq){g.save();g.translate(q.x,q.y);g.rotate(q.life*9+q.r);g.fillRect(-q.r,-q.r/2,q.r*2,q.r);g.restore()}else{g.beginPath();g.arc(q.x,q.y,q.r*(.4+a*.6),0,TAU);g.fill()}}g.globalAlpha=1;
  drawRings(1/60);for(const f of floats){const a=f.t<.08?f.t/.08:1-(f.t-.12)/.98,sc=f.t<.1?.4+f.t/.1*1.0:f.t<.22?1.4-(f.t-.1)/.12*.35:1.05-(f.t-.22)*.1;g.save();g.globalAlpha=clamp(a);g.translate(f.x,f.y-f.t*70);g.scale(sc,sc);txt(f.txt,0,0,f.size,f.col);g.restore()}g.globalAlpha=1}
 function ambientConf(dt,rate){if(conf.length<70&&Math.random()<rate)conf.push({x:rnd(0,W),y:-20,vy:rnd(40,110),vx:rnd(-20,20),r:rnd(6,13),a:rnd(0,TAU),va:rnd(-3,3),c:['#ffd23f','#29b6f6','#fff8ec','#7ed957','#ff7eb6'][Math.floor(rnd(0,5))],k:Math.random()<.5});
@@ -1382,7 +1383,7 @@ function renderCum(){const el=$('#cumB');if(!el)return;const ps=P.filter(p=>p.on
  el.innerHTML=ps.slice().sort((a,b)=>CUM[b.i].p-CUM[a.i].p).map(p=>`<div class="cr${mx>0&&CUM[p.i].p===mx&&ps.length>1?' top':''}"><i style="background:${PCOL[p.i]}">${PNAME[p.i]}</i><small>${CUM[p.i].n}판</small><b>${CUM[p.i].p.toLocaleString()}점</b></div>`).join('')+`<button id="bCumX" class="db opt cumx" type="button">누적 점수 0으로</button>`;
  $('#bCumX').onclick=()=>{if(!confirm('누적 점수를 모두 0으로 할까요?'))return;CUM=[0,1,2,3].map(()=>({p:0,n:0}));store.set('cum',CUM);renderCum()}}
 /* shrink a menu card to fit the screen instead of scrolling (Safari bars, short landscape screens) */
-function fitCards(){for(const c of $$('.scr:not([hidden]) .card')){c.style.transform='';const sh=c.offsetHeight,sw=c.offsetWidth,ah=innerHeight-24,aw=innerWidth-24,k=Math.min(1,ah/sh,aw/sw);if(k<1)c.style.transform=`scale(${k})`}}
+function fitCards(){const port=innerHeight>innerWidth*1.1;for(const c of $$('.scr:not([hidden]) .card')){c.style.transform='';const sh=c.offsetHeight,sw=c.offsetWidth,ah=innerHeight-24,aw=innerWidth-24,sc=c.closest('.scr');let k=Math.min(1,ah/sh,aw/sw);const roll=port&&ah/sh<.85;sc?.classList.toggle('roll',roll);if(roll)k=Math.min(1,aw/sw);if(k<1)c.style.transform=`scale(${k})`}}
 addEventListener('resize',()=>setTimeout(fitCards,60));
 /* full screen: Fullscreen API on iPad Safari; Home Screen app runs without Safari bars */
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
